@@ -566,6 +566,81 @@
             position: relative;
             overflow: hidden;
         }
+        /*bonus*/
+         .bonus-section {
+            padding: 80px 0;
+        }
+        
+        .bonus-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .bonus-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .bonus-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bonus-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .bonus-card h3 i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .bonus-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .bonus-badge {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .course-specific-bonuses {
+            margin-top: 60px;
+        }
+        
+        .course-specific-bonuses h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+            color: var(--dark-color);
+        }
+        
+        .course-specific-bonuses h2 span {
+            color: var(--primary-color);
+        }
         
         .enrollment-data::before {
             content: '';

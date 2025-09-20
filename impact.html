@@ -138,11 +138,17 @@
             padding: 10px 20px;
             color: var(--text-dark);
             transition: var(--transition);
+            cursor: pointer;
         }
         
         .impact-filter-content a:hover {
             background: #f5f5f5;
             color: var(--primary-color);
+        }
+        
+        .impact-filter-content a.active {
+            background: var(--primary-color);
+            color: white;
         }
         /* Impact Grid */
         
@@ -267,6 +273,20 @@
             margin-bottom: 20px;
             line-height: 1.6;
         }
+        
+        .read-more {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+        
+        .read-more:hover {
+            gap: 10px;
+        }
         /* Pagination */
         
         .pagination {
@@ -302,6 +322,10 @@
             border: 1px solid var(--primary-color);
         }
         
+        .page-btn.hidden {
+            display: none;
+        }
+        
         .page-prev,
         .page-next {
             padding: 0 20px;
@@ -325,6 +349,19 @@
         .page-next:hover i {
             transform: translateX(50%);
             transition: 0.4s;
+        }
+        
+        .loading-indicator {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            grid-column: 1 / -1;
         }
         
         @keyframes fadeIn {
@@ -385,8 +422,6 @@
                             <a href="benefit-networking.html"><i class="fas fa-network-wired"></i>Networking Opportunities</a>
                             <a href="benefit-global.html"><i class="fas fa-globe" ></i>Global community & Global platforms</a>
                             <a href="benefit-Portfolio-Revamp-&-Professional-Branding.html"><i class="fas ri-attachment-line"></i>Portfolio Revamp & Professional Branding</a>
-
-
                         </div>
                     </li>
 
@@ -411,8 +446,8 @@
             <!-- Search Button -->
             <div class="search-container">
                 <button class="search-btn ripple" id="searchToggle">
-        <i class="fas fa-search"></i>
-    </button>
+                    <i class="fas fa-search"></i>
+                </button>
                 <div class="search-box">
                     <input type="text" placeholder="Search courses...">
                     <button class="search-submit"><i class="fas fa-search"></i></button>
@@ -448,359 +483,60 @@
         <div class="impact-filter-dropdown">
             <button class="impact-filter-btn">All Courses <i class="fas fa-chevron-down"></i></button>
             <div class="impact-filter-content">
-                <a href="#">All Courses</a>
-                <a href="#">Data Science & Analysis</a>
-                <a href="#">Digital Marketing</a>
-                <a href="#">Business Management</a>
-                <a href="#">Finance & Accounting</a>
-                <a href="#">Software & IT</a>
-                <a href="#">Graphic Design</a>
-                <a href="#">Salesforce Administrator</a>
+                <a href="#" data-filter="course" data-value="all">All Courses</a>
+                <a href="#" data-filter="course" data-value="Data Science & Analysis">Data Science & Analysis</a>
+                <a href="#" data-filter="course" data-value="Digital Marketing">Digital Marketing</a>
+                <a href="#" data-filter="course" data-value="Business Management">Business Management</a>
+                <a href="#" data-filter="course" data-value="Finance & Accounting">Finance & Accounting</a>
+                <a href="#" data-filter="course" data-value="Software & IT">Software & IT</a>
+                <a href="#" data-filter="course" data-value="Graphic Design">Graphic Design</a>
+                <a href="#" data-filter="course" data-value="Salesforce Administrator">Salesforce Administrator</a>
             </div>
         </div>
 
         <div class="impact-filter-dropdown">
             <button class="impact-filter-btn">All Countries <i class="fas fa-chevron-down"></i></button>
             <div class="impact-filter-content">
-                <a href="#">All Countries</a>
-                <a href="#">Kenya</a>
-                <a href="#">Uganda</a>
-                <a href="#">Tanzania</a>
-                <a href="#">Rwanda</a>
-                <a href="#">Nigeria</a>
-                <a href="#">Ghana</a>
-                <a href="#">South Africa</a>
-                <a href="#">Ethiopia</a>
-                <a href="#">Somalia</a>
+                <a href="#" data-filter="country" data-value="all">All Countries</a>
+                <a href="#" data-filter="country" data-value="Kenya">Kenya</a>
+                <a href="#" data-filter="country" data-value="Uganda">Uganda</a>
+                <a href="#" data-filter="country" data-value="Tanzania">Tanzania</a>
+                <a href="#" data-filter="country" data-value="Rwanda">Rwanda</a>
+                <a href="#" data-filter="country" data-value="Nigeria">Nigeria</a>
+                <a href="#" data-filter="country" data-value="Ghana">Ghana</a>
+                <a href="#" data-filter="country" data-value="South Africa">South Africa</a>
+                <a href="#" data-filter="country" data-value="Ethiopia">Ethiopia</a>
+                <a href="#" data-filter="country" data-value="Somalia">Somalia</a>
             </div>
         </div>
 
         <div class="impact-filter-dropdown">
             <button class="impact-filter-btn">All Dates <i class="fas fa-chevron-down"></i></button>
             <div class="impact-filter-content">
-                <a href="#">All Dates</a>
-                <a href="#">This Year</a>
-                <a href="#">Last Year</a>
-                <a href="#">Last 3 Months</a>
-                <a href="#">Last 6 Months</a>
-                <a href="#">Custom Range</a>
+                <a href="#" data-filter="date" data-value="all">All Dates</a>
+                <a href="#" data-filter="date" data-value="this_year">This Year</a>
+                <a href="#" data-filter="date" data-value="last_year">Last Year</a>
+                <a href="#" data-filter="date" data-value="last_3_months">Last 3 Months</a>
+                <a href="#" data-filter="date" data-value="last_6_months">Last 6 Months</a>
             </div>
         </div>
     </div>
 
     <!-- Impact Grid -->
     <div class="impact-grid">
-        <!-- Impact Card 1 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student1.jpg" alt="Sarah Johnson">
-                <div class="impact-date">
-                    <span>15</span>
-                    <span>Jun</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Kenya
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Sarah Johnson</h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Data Science</span>
-                    <span class="impact-title">Working Professional</span>
-                </div>
-                <p>After completing the Data Science course, Sarah developed a community dashboard that helps local NGOs track and visualize their impact metrics, improving their decision-making processes and funding applications.</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
+        <div class="loading-indicator">
+            <i class="fas fa-spinner fa-spin"></i> Loading impact stories...
         </div>
-
-        <!-- Impact Card 2 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student2.jpg" alt="Michael Omondi">
-                <div class="impact-date">
-                    <span>10</span>
-                    <span>Jun</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Uganda
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Michael Omondi</h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Digital Marketing</span>
-                    <span class="impact-title">Entrepreneur</span>
-                </div>
-                <p>Michael launched a digital marketing agency that has helped over 50 small businesses establish their online presence, creating 12 new jobs in his community and increasing revenue for his clients by an average of 65%.</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Impact Card 3 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student7.jpg" alt="Fatuma Hassan">
-                <div class="impact-date">
-                    <span>02</span>
-                    <span>Mar 2024</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Singapore
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Nur Amirah </h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Business Management</span>
-                    <span class="impact-title">Student | Social Entrepreneur</span>
-                </div>
-                <p>Naur's clean energy startup has installed solar systems in 150 households, reducing kerosene dependence and creating 8 local technician jobs...</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Impact Card 4 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student3.jpg" alt="Amina Mohammed">
-                <div class="impact-date">
-                    <span>05</span>
-                    <span>Jun</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Tanzania
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Amina Mohammed</h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Business Management</span>
-                    <span class="impact-title">Social Entrepreneur</span>
-                </div>
-                <p>Amina's agribusiness startup has empowered 30 women farmers with better market access, increasing their incomes by 40% through collective bargaining and eliminating middlemen in the supply chain.</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Impact Card 5 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student7.jpg" alt="Fatuma Hassan">
-                <div class="impact-date">
-                    <span>07</span>
-                    <span>April 2022</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Romania
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Victoria Popescu </h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Finance & Accounting</span>
-                    <span class="impact-title">Graduate | Calinary Arts</span>
-                </div>
-                <p>Victoria's community bakery initiative has empowered 35 women by providing training in sustainable baking practices, using locally sourced grains...</p>
-
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-
-        <!-- Impact Card 6 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student5.jpg" alt="Grace Akinyi">
-                <div class="impact-date">
-                    <span>05</span>
-                    <span>Apr 2024</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Sweden
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Anna Svensson</h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Finance & Accounting</span>
-                    <span class="impact-title">Graduate | Financial Consultant</span>
-                </div>
-                <p>Anna has trained over 200 youth in financial literacy and helped establish 15 community savings groups in low-income neighborhoods...</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Impact Card 7 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student4.jpg" alt="David Kiprop">
-                <div class="impact-date">
-                    <span>28</span>
-                    <span>May</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Kenya
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>David Kiprop</h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Software & IT</span>
-                    <span class="impact-title">Developer</span>
-                </div>
-                <p>David developed a mobile app that connects rural clinics with specialist doctors, facilitating over 500 remote consultations in its first 3 months and improving healthcare access for underserved communities.</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Impact Card 8 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student5.jpg" alt="Grace Akinyi">
-                <div class="impact-date">
-                    <span>20</span>
-                    <span>May</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Rwanda
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Grace Akinyi</h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Finance & Accounting</span>
-                    <span class="impact-title">Consultant</span>
-                </div>
-                <p>Grace has trained over 200 youth in financial literacy and helped establish 15 community savings groups in low-income neighborhoods, enabling members to access microloans with fair interest rates.</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Impact Card 9 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student6.jpg" alt="Brian Musyoki">
-                <div class="impact-date">
-                    <span>15</span>
-                    <span>May</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Kenya
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Brian Musyoki</h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Graphic Design</span>
-                    <span class="impact-title">Creative Director</span>
-                </div>
-                <p>Brian's design agency provides pro bono branding for social enterprises and has helped 10 nonprofits improve their visual communication, resulting in increased donations and volunteer signups.</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Impact Card 10 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student7.jpg" alt="Fatuma Hassan">
-                <div class="impact-date">
-                    <span>10</span>
-                    <span>May</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Somalia
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Fatuma Hassan</h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Business Management</span>
-                    <span class="impact-title">Social Entrepreneur</span>
-                </div>
-                <p>Fatuma's clean energy startup has installed solar systems in 150 households, reducing kerosene dependence and creating 8 local technician jobs while cutting carbon emissions in her community.</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Impact Card 11 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student8.jpg" alt="James Okello">
-                <div class="impact-date">
-                    <span>05</span>
-                    <span>May</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Uganda
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>James Okello</h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Software & IT</span>
-                    <span class="impact-title">Tech Lead</span>
-                </div>
-                <p>James developed an e-learning platform that provides free coding lessons to underprivileged youth, with 300 students completing the program and 40% securing tech-related jobs within 6 months.</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Impact Card 12 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student4.jpg" alt="David Kiprop">
-                <div class="impact-date">
-                    <span>22</span>
-                    <span>Apr 2024</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> South Africa
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Thabo Mokoena </h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Software & IT</span>
-                    <span class="impact-title">Working Professional | Full-stack Developer</span>
-                </div>
-                <p>Mokoena developed a mobile app that connects rural clinics with specialist doctors, facilitating over 500 remote consultations in its first 3 months...</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Impact Card 13 -->
-        <div class="impact-card">
-            <div class="impact-image">
-                <img src="assets/images/impact/student3.jpg" alt="Amina Mohammed">
-                <div class="impact-date">
-                    <span>10</span>
-                    <span>May 2024</span>
-                </div>
-                <div class="impact-nation">
-                    <i class="fas fa-globe"></i> Egypt
-                </div>
-            </div>
-            <div class="impact-content">
-                <h3>Amina Mohammed</h3>
-                <div class="impact-meta">
-                    <span class="impact-course">Business Management</span>
-                    <span class="impact-title">Student | Entrepreneur</span>
-                </div>
-                <p>Amina's agribusiness startup has empowered 30 women farmers with better market access, increasing their incomes by 40% through collective bargaining...</p>
-                <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
     </div>
 
     <!-- Pagination -->
     <div class="pagination">
-        <button class="page-btn page-prev" style="border: none; background:none; margin-right:20px;"><i class="fas fa-chevron-left" style="margin-right: 5px;"></i> Previous</button>
+        <button class="page-btn page-prev"><i class="fas fa-chevron-left" style="margin-right:0px;"></i></button>
         <button class="page-btn active">1</button>
         <button class="page-btn">2</button>
         <button class="page-btn">3</button>
         <button class="page-btn">4</button>
-        <button class="page-btn page-next" style="border: none; background:none; margin-left:15px;">Next <i class="fas fa-chevron-right" style="margin-left: 5px;"></i></button>
+        <button class="page-btn page-next"><i class="fas fa-chevron-right" style="margin-left:0px;"></i></button>
     </div>
 
     <!-- Footer -->
@@ -865,17 +601,223 @@
         </div>
     </footer>
 
+    <!-- Include Supabase client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
     <script>
-        // Impact Page JavaScript
-        document.addEventListener('DOMContentLoaded', function() {
+        // Initialize Supabase client
+        // Replace with your actual Supabase URL and API key
+        const supabaseUrl = 'https://lsjhkubapevzvlkyzbeq.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzamhrdWJhcGV2enZsa3l6YmVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0MjQ0ODgsImV4cCI6MjA3MzAwMDQ4OH0.LuXckfG_Am03Et1udR4HafPRps4JkwZF28DTAC8iwIA';
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        // Global variables
+        let allStories = [];
+        let filteredStories = [];
+        let currentPage = 1;
+        const itemsPerPage = 9;
+        let currentFilters = {
+            course: 'all',
+            country: 'all',
+            date: 'all',
+            search: ''
+        };
+
+        // Impact card template
+        function createImpactCard(story) {
+            // Format date for display
+            const dateObj = new Date(story.date);
+            const day = dateObj.getDate();
+            const month = dateObj.toLocaleString('default', { month: 'short' });
+            const year = dateObj.getFullYear();
+            
+            return `
+                <div class="impact-card" data-id="${story.id}">
+                    <div class="impact-image">
+                        <img src="${story.image_url}" alt="${story.name}">
+                        <div class="impact-date">
+                            <span>${day}</span>
+                            <span>${month}</span>
+                        </div>
+                        <div class="impact-nation">
+                            <i class="fas fa-globe"></i> ${story.country}
+                        </div>
+                    </div>
+                    <div class="impact-content">
+                        <h3>${story.name}</h3>
+                        <div class="impact-meta">
+                            <span class="impact-course">${story.course}</span>
+                            <span class="impact-title">${story.title}</span>
+                        </div>
+                        <p>${story.description}</p>
+                        <a href="#" class="read-more">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Fetch stories from Supabase
+        async function fetchStories() {
+            try {
+                const { data, error } = await supabase
+                    .from('impact_stories')
+                    .select('*')
+                    .order('date', { ascending: false });
+
+                if (error) {
+                    console.error('Error fetching stories:', error);
+                    return [];
+                }
+
+                return data;
+            } catch (error) {
+                console.error('Error:', error);
+                return [];
+            }
+        }
+
+        // Filter stories based on current filters
+        function filterStories(stories) {
+            return stories.filter(story => {
+                // Search filter
+                if (currentFilters.search) {
+                    const searchTerm = currentFilters.search.toLowerCase();
+                    const searchableText = `${story.name} ${story.course} ${story.country} ${story.title} ${story.description}`.toLowerCase();
+                    if (!searchableText.includes(searchTerm)) return false;
+                }
+
+                // Course filter
+                if (currentFilters.course !== 'all' && story.course !== currentFilters.course) {
+                    return false;
+                }
+
+                // Country filter
+                if (currentFilters.country !== 'all' && story.country !== currentFilters.country) {
+                    return false;
+                }
+
+                // Date filter
+                if (currentFilters.date !== 'all') {
+                    const storyDate = new Date(story.date);
+                    const now = new Date();
+                    
+                    switch(currentFilters.date) {
+                        case 'this_year':
+                            if (storyDate.getFullYear() !== now.getFullYear()) return false;
+                            break;
+                        case 'last_year':
+                            if (storyDate.getFullYear() !== now.getFullYear() - 1) return false;
+                            break;
+                        case 'last_3_months':
+                            const threeMonthsAgo = new Date();
+                            threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+                            if (storyDate < threeMonthsAgo) return false;
+                            break;
+                        case 'last_6_months':
+                            const sixMonthsAgo = new Date();
+                            sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+                            if (storyDate < sixMonthsAgo) return false;
+                            break;
+                    }
+                }
+
+                return true;
+            });
+        }
+
+        // Display stories in the grid
+        function displayStories(stories, page = 1) {
+            const grid = document.querySelector('.impact-grid');
+            
+            if (stories.length === 0) {
+                grid.innerHTML = '<div class="no-results">No impact stories found matching your criteria.</div>';
+                return;
+            }
+
+            // Calculate pagination
+            const totalPages = Math.ceil(stories.length / itemsPerPage);
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = Math.min(startIndex + itemsPerPage, stories.length);
+            const pageStories = stories.slice(startIndex, endIndex);
+
+            // Generate HTML for stories
+            grid.innerHTML = pageStories.map(story => createImpactCard(story)).join('');
+            
+            // Update pagination
+            updatePagination(totalPages, page);
+        }
+
+        // Update pagination controls
+        function updatePagination(totalPages, currentPage) {
+            const paginationContainer = document.querySelector('.pagination');
+            const pageButtons = paginationContainer.querySelectorAll('.page-btn:not(.page-prev):not(.page-next)');
+            
+            // Hide all page buttons initially
+            pageButtons.forEach(btn => btn.classList.add('hidden'));
+            
+            // Show only the needed page buttons
+            for (let i = 0; i < Math.min(totalPages, pageButtons.length); i++) {
+                pageButtons[i].classList.remove('hidden');
+                pageButtons[i].textContent = i + 1;
+                
+                if (i + 1 === currentPage) {
+                    pageButtons[i].classList.add('active');
+                } else {
+                    pageButtons[i].classList.remove('active');
+                }
+            }
+            
+            // Enable/disable prev/next buttons
+            const prevBtn = paginationContainer.querySelector('.page-prev');
+            const nextBtn = paginationContainer.querySelector('.page-next');
+            
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+            
+            // Add/remove styling for disabled buttons
+            if (prevBtn.disabled) {
+                prevBtn.style.opacity = '0.5';
+                prevBtn.style.cursor = 'not-allowed';
+            } else {
+                prevBtn.style.opacity = '1';
+                prevBtn.style.cursor = 'pointer';
+            }
+            
+            if (nextBtn.disabled) {
+                nextBtn.style.opacity = '0.5';
+                nextBtn.style.cursor = 'not-allowed';
+            } else {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.cursor = 'pointer';
+            }
+        }
+
+        // Initialize the page
+        async function initPage() {
+            // Show loading indicator
+            document.querySelector('.impact-grid').innerHTML = 
+                '<div class="loading-indicator"><i class="fas fa-spinner fa-spin"></i> Loading impact stories...</div>';
+            
+            // Fetch stories from Supabase
+            allStories = await fetchStories();
+            
+            // Apply initial filters and display
+            filteredStories = filterStories(allStories);
+            displayStories(filteredStories, currentPage);
+            
+            // Set up event listeners
+            setupEventListeners();
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
             // Filter dropdown functionality
             const impactFilterBtns = document.querySelectorAll('.impact-filter-btn');
-
+            
             impactFilterBtns.forEach(btn => {
                 btn.addEventListener('click', function() {
                     const content = this.nextElementSibling;
                     content.classList.toggle('active');
-
+                    
                     // Close other open dropdowns
                     document.querySelectorAll('.impact-filter-content').forEach(item => {
                         if (item !== content && item.classList.contains('active')) {
@@ -884,12 +826,107 @@
                     });
                 });
             });
-
+            
+            // Filter option selection
+            document.querySelectorAll('.impact-filter-content a').forEach(option => {
+                option.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const filterType = this.getAttribute('data-filter');
+                    const filterValue = this.getAttribute('data-value');
+                    
+                    // Update current filters
+                    currentFilters[filterType] = filterValue;
+                    
+                    // Update button text
+                    const btn = this.closest('.impact-filter-dropdown').querySelector('.impact-filter-btn');
+                    btn.textContent = this.textContent + ' <i class="fas fa-chevron-down"></i>';
+                    
+                    // Close dropdown
+                    this.closest('.impact-filter-content').classList.remove('active');
+                    
+                    // Highlight selected option
+                    this.closest('.impact-filter-content').querySelectorAll('a').forEach(a => {
+                        a.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Apply filters and update display
+                    filteredStories = filterStories(allStories);
+                    currentPage = 1;
+                    displayStories(filteredStories, currentPage);
+                });
+            });
+            
+            // Search functionality
+            const impactSearchInput = document.querySelector('.impact-search-input');
+            const impactSearchIcon = document.querySelector('.impact-search-icon');
+            
+            impactSearchIcon.addEventListener('click', function() {
+                performImpactSearch();
+            });
+            
+            impactSearchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    performImpactSearch();
+                } else {
+                    // Live search as user types
+                    currentFilters.search = this.value.trim();
+                    filteredStories = filterStories(allStories);
+                    currentPage = 1;
+                    displayStories(filteredStories, currentPage);
+                }
+            });
+            
+            function performImpactSearch() {
+                currentFilters.search = impactSearchInput.value.trim();
+                filteredStories = filterStories(allStories);
+                currentPage = 1;
+                displayStories(filteredStories, currentPage);
+            }
+            
+            // Pagination functionality
+            document.querySelectorAll('.page-btn:not(.page-prev):not(.page-next)').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const pageNum = parseInt(this.textContent);
+                    document.querySelector('.page-btn.active').classList.remove('active');
+                    this.classList.add('active');
+                    currentPage = pageNum;
+                    displayStories(filteredStories, currentPage);
+                });
+            });
+            
+            // Previous button
+            document.querySelector('.page-prev').addEventListener('click', function() {
+                if (currentPage > 1) {
+                    currentPage--;
+                    displayStories(filteredStories, currentPage);
+                }
+            });
+            
+            // Next button
+            document.querySelector('.page-next').addEventListener('click', function() {
+                const totalPages = Math.ceil(filteredStories.length / itemsPerPage);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    displayStories(filteredStories, currentPage);
+                }
+            });
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.impact-filter-dropdown')) {
+                    document.querySelectorAll('.impact-filter-content').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                }
+            });
+            
             // Navbar Scroll Effect
             const navbar = document.querySelector('.navbar');
             const heroSection = document.querySelector('.impact-header');
             const heroHeight = heroSection.offsetHeight;
-
+            
             window.addEventListener('scroll', function() {
                 if (window.scrollY > heroHeight * 0.8) {
                     navbar.classList.add('solid');
@@ -899,209 +936,10 @@
                     navbar.classList.remove('solid');
                 }
             });
-
-            // Close dropdowns when clicking outside
-            document.addEventListener('click', function(e) {
-                if (!e.target.closest('.impact-filter-dropdown')) {
-                    document.querySelectorAll('.impact-filter-content').forEach(item => {
-                        item.classList.remove('active');
-                    });
-                }
-            });
-
-            // Search functionality
-            const impactSearchInput = document.querySelector('.impact-search-input');
-            const impactSearchIcon = document.querySelector('.impact-search-icon');
-
-            impactSearchIcon.addEventListener('click', function() {
-                performImpactSearch();
-            });
-
-            impactSearchInput.addEventListener('keyup', function(e) {
-                if (e.key === 'Enter') {
-                    performImpactSearch();
-                } else {
-                    // Live search suggestions could be implemented here
-                }
-            });
-
-            function performImpactSearch() {
-                const searchTerm = impactSearchInput.value.trim();
-                if (searchTerm) {
-                    // Implement actual search functionality
-                    alert('Searching impact stories for: ' + searchTerm);
-                }
-            }
-
-            // Pagination functionality
-            const impactPageBtns = document.querySelectorAll('.impact-page-btn:not(.impact-page-prev):not(.impact-page-next)');
-
-            impactPageBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    document.querySelector('.impact-page-btn.active').classList.remove('active');
-                    this.classList.add('active');
-                    // Implement page change functionality
-                });
-            });
-
-            // Previous/Next buttons
-            document.querySelector('.impact-page-prev').addEventListener('click', function() {
-                const activeBtn = document.querySelector('.impact-page-btn.active');
-                const prevBtn = activeBtn.previousElementSibling;
-
-                if (prevBtn && prevBtn.classList.contains('impact-page-btn') && !prevBtn.classList.contains('impact-page-prev')) {
-                    activeBtn.classList.remove('active');
-                    prevBtn.classList.add('active');
-                }
-            });
-
-            document.querySelector('.impact-page-next').addEventListener('click', function() {
-                const activeBtn = document.querySelector('.impact-page-btn.active');
-                const nextBtn = activeBtn.nextElementSibling;
-
-                if (nextBtn && nextBtn.classList.contains('impact-page-btn') && !nextBtn.classList.contains('impact-page-next')) {
-                    activeBtn.classList.remove('active');
-                    nextBtn.classList.add('active');
-                }
-            });
-        });
-    </script>
-    <script>
-        // Pagination functionality
-        function setupPagination(cardSelector, itemsPerPage = 9) {
-            const cards = document.querySelectorAll(cardSelector);
-            const totalItems = cards.length;
-            const totalPages = Math.ceil(totalItems / itemsPerPage);
-            const paginationContainer = document.querySelector('.pagination');
-
-            // Hide all cards initially
-            cards.forEach(card => card.style.display = 'none');
-
-            // If only one page, hide pagination except active page 1
-            if (totalPages <= 1) {
-                const pageBtns = document.querySelectorAll('.page-btn:not(.page-prev):not(.page-next)');
-                pageBtns.forEach((btn, index) => {
-                    if (index > 0) btn.style.display = 'none';
-                });
-                showPage(1, cardSelector, itemsPerPage);
-                return;
-            }
-
-            // Show first page by default
-            showPage(1, cardSelector, itemsPerPage);
-
-            // Handle page button clicks
-            document.querySelectorAll('.page-btn:not(.page-prev):not(.page-next)').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const pageNum = parseInt(this.textContent);
-                    document.querySelector('.page-btn.active').classList.remove('active');
-                    this.classList.add('active');
-                    showPage(pageNum, cardSelector, itemsPerPage);
-                });
-            });
-
-            // Previous button
-            document.querySelector('.page-prev').addEventListener('click', function() {
-                const activeBtn = document.querySelector('.page-btn.active');
-                const prevBtn = activeBtn.previousElementSibling;
-
-                if (prevBtn && prevBtn.classList.contains('page-btn') && !prevBtn.classList.contains('page-prev')) {
-                    activeBtn.classList.remove('active');
-                    prevBtn.classList.add('active');
-                    showPage(parseInt(prevBtn.textContent), cardSelector, itemsPerPage);
-                }
-            });
-
-            // Next button
-            document.querySelector('.page-next').addEventListener('click', function() {
-                const activeBtn = document.querySelector('.page-btn.active');
-                const nextBtn = activeBtn.nextElementSibling;
-
-                if (nextBtn && nextBtn.classList.contains('page-btn') && !nextBtn.classList.contains('page-next')) {
-                    activeBtn.classList.remove('active');
-                    nextBtn.classList.add('active');
-                    showPage(parseInt(nextBtn.textContent), cardSelector, itemsPerPage);
-                }
-            });
         }
 
-        function showPage(pageNum, cardSelector, itemsPerPage) {
-            const cards = document.querySelectorAll(cardSelector);
-            const startIndex = (pageNum - 1) * itemsPerPage;
-            const endIndex = startIndex + itemsPerPage;
-
-            // Hide all cards
-            cards.forEach(card => card.style.display = 'none');
-
-            // Show cards for current page
-            for (let i = startIndex; i < endIndex && i < cards.length; i++) {
-                cards[i].style.display = '';
-            }
-
-            // Scroll to top of grid
-            document.querySelector(cardSelector).parentElement.scrollIntoView({
-                behavior: 'smooth'
-            });
-        }
-
-        // Initialize pagination when DOM is loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            // For impact.html
-            if (document.querySelector('.impact-grid')) {
-                setupPagination('.impact-card');
-            }
-        });
-    </script>
-    <script>
-        // Live search functionality
-        function setupLiveSearch(inputSelector, cardSelector) {
-            const searchInput = document.querySelector(inputSelector);
-            const cards = document.querySelectorAll(cardSelector);
-
-            searchInput.addEventListener('input', function() {
-                const term = this.value.trim().toLowerCase();
-
-                cards.forEach(card => {
-                    let searchText = '';
-
-                    // For impact cards
-                    if (card.classList.contains('impact-card')) {
-                        searchText = card.querySelector('h3').innerText.toLowerCase() + ' ' +
-                            card.querySelector('p').innerText.toLowerCase();
-                    }
-                    // For blog cards
-                    else if (card.classList.contains('blog-card')) {
-                        searchText = card.querySelector('h3').innerText.toLowerCase() + ' ' +
-                            card.querySelector('p').innerText.toLowerCase() + ' ' +
-                            card.querySelector('.blog-topic').innerText.toLowerCase();
-                    }
-                    // For testimony cards
-                    else if (card.classList.contains('testimony-card')) {
-                        searchText = card.querySelector('h3').innerText.toLowerCase() + ' ' +
-                            card.querySelector('p').innerText.toLowerCase() + ' ' +
-                            card.querySelector('.testimony-course').innerText.toLowerCase() + ' ' +
-                            card.querySelector('.author-info h4').innerText.toLowerCase();
-                    }
-
-                    if (searchText.includes(term)) {
-                        card.style.display = '';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-
-                // Reset pagination after search
-                setupPagination(cardSelector, 9);
-            });
-        }
-
-        // Initialize live search when DOM is loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            // For impact.html
-            if (document.querySelector('.impact-search-input')) {
-                setupLiveSearch('.impact-search-input', '.impact-card');
-            }
-        });
+        // Initialize the page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initPage);
     </script>
 </body>
 

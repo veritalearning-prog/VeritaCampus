@@ -8,40 +8,39 @@
     <link rel="stylesheet" href="assets/css/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --ai-primary: #00f5ff;
-            --ai-secondary: #ff00ff;
-            --ai-accent: #7c3aed;
-            --ai-dark: #0f0f23;
-            --ai-darker: #0a0a1a;
-            --ai-light: #1a1a3a;
-            --ai-glow: 0 0 20px rgba(0, 245, 255, 0.5);
-            --ai-gradient: linear-gradient(135deg, #00f5ff, #7c3aed, #ff00ff);
-            --ai-text: #ffffff;
-            --ai-text-secondary: rgba(255, 255, 255, 0.8);
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-
+        
+        html {
+            zoom: 85%;
+        }
+        
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--ai-dark);
-            color: var(--ai-text);
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3a 50%, #2d1b69 100%);
+            color: #ffffff;
             line-height: 1.6;
             overflow-x: hidden;
         }
-
-        /* Improved Navigation */
-        .navbar {
+        
+         :root {
+            --ai-primary: #00f5ff;
+            --ai-secondary: #ff00ff;
+            --ai-accent: #7c3aed;
+            --ai-glow: 0 0 20px rgba(0, 245, 255, 0.5);
+            --ai-gradient: linear-gradient(135deg, #00f5ff, #7c3aed, #ff00ff);
+        }
+        /* Navigation */
+        
+        .ai-navbar {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            padding: 15px 0;
+            padding: 20px 0;
             background: rgba(15, 15, 35, 0.95);
             -webkit-backdrop-filter: blur(20px);
             backdrop-filter: blur(20px);
@@ -49,8 +48,8 @@
             z-index: 1000;
             transition: all 0.3s ease;
         }
-
-        .nav-container {
+        
+        .ai-nav-container {
             max-width: 1200px;
             margin: 0 auto;
             display: flex;
@@ -58,33 +57,28 @@
             align-items: center;
             padding: 0 30px;
         }
-
-        .nav-logo img {
+        
+        .ai-logo {
             height: 50px;
             filter: drop-shadow(0 0 15px var(--ai-primary));
         }
-
-        .nav-links {
+        
+        .ai-nav-links {
             display: flex;
-            align-items: center;
-        }
-
-        .nav-links ul {
-            display: flex;
+            gap: 40px;
             list-style: none;
-            gap: 30px;
         }
-
-        .nav-links a {
-            color: var(--ai-text);
+        
+        .ai-nav-links a {
+            color: #fff;
             text-decoration: none;
             font-weight: 500;
-            font-size: 1rem;
+            font-size: 1.1rem;
             position: relative;
             transition: all 0.3s ease;
         }
-
-        .nav-links a::before {
+        
+        .ai-nav-links a::before {
             content: '';
             position: absolute;
             bottom: -5px;
@@ -94,93 +88,80 @@
             background: var(--ai-gradient);
             transition: width 0.3s ease;
         }
-
-        .nav-links a:hover::before {
+        
+        .ai-nav-links a:hover::before {
             width: 100%;
         }
 
         .dropdown {
-            position: relative;
-        }
+    position: relative;
+}
 
-        .dropdown-content {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background: var(--ai-light);
-            min-width: 250px;
-            border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(10px);
-            transition: all 0.3s ease;
-            z-index: 100;
-            padding: 10px 0;
-        }
+.dropdown-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--primary-color-2);
+    min-width: 250px;
+    max-width: 450px;
+    border-radius: 5px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: var(--transition);
+    z-index: 100;
+    width: fit-content;
+}
 
-        .dropdown:hover .dropdown-content {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
 
-        .dropdown-content a {
-            display: block;
-            padding: 10px 20px;
-            color: var(--ai-text);
-            transition: all 0.3s ease;
-        }
+.dropdown-content a {
+    color: var(--text-dark);
+    display: block;
+    padding: 10px 15px;
+    transition: var(--transition);
+}
 
-        .dropdown-content a:hover {
-            background: rgba(0, 245, 255, 0.1);
-            padding-left: 25px;
-        }
+.dropdown-content a:last-child {
+    border-bottom: none;
+}
 
-        .dropdown-content a i {
-            margin-right: 10px;
-            width: 20px;
-            text-align: center;
-            color: var(--ai-primary);
-        }
+.dropdown-content a:hover {
+    background: var(--dark-color);
+    color: white;
+    padding-left: 20px;
+}
 
-        .search-container {
-            margin-left: 20px;
-        }
+.dropdown-content a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
 
-        .search-btn {
-            background: transparent;
-            border: none;
-            color: var(--ai-text);
-            font-size: 1.2rem;
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
+.dropdown .fas {
+    color: var(--secondary-color);
+}
 
-        .search-btn:hover {
-            background: rgba(0, 245, 255, 0.1);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
+.dropdown .fa-solid {
+    color: var(--secondary-color);
+}
         /* Hero Section */
+        
         .ai-hero {
-            min-height: 100vh;
+            height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
             background: radial-gradient(circle at center, rgba(0, 245, 255, 0.1) 0%, transparent 50%);
             overflow: hidden;
-            padding: 100px 0 60px;
         }
-
+        
         .hero-particles {
             position: absolute;
             top: 0;
@@ -190,25 +171,26 @@
             background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="%2300f5ff" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/></circle><circle cx="80" cy="40" r="1" fill="%237c3aed" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="60" cy="80" r="1" fill="%23ff00ff" opacity="0.5"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/></circle></svg>');
             animation: float 20s ease-in-out infinite;
         }
-
+        
         @keyframes float {
-            0%, 100% {
+            0%,
+            100% {
                 transform: translateY(0px) rotate(0deg);
             }
             50% {
                 transform: translateY(-20px) rotate(180deg);
             }
         }
-
+        
         .hero-content {
             text-align: center;
             z-index: 2;
-            max-width: 900px;
+            max-width: 800px;
             padding: 0 20px;
         }
-
+        
         .hero-content h1 {
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: 800;
             margin-bottom: 20px;
             background: var(--ai-gradient);
@@ -217,7 +199,7 @@
             background-clip: text;
             animation: glow 2s ease-in-out infinite alternate;
         }
-
+        
         @keyframes glow {
             from {
                 text-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
@@ -226,14 +208,13 @@
                 text-shadow: 0 0 30px rgba(0, 245, 255, 0.8), 0 0 40px rgba(124, 58, 237, 0.6);
             }
         }
-
+        
         .hero-content p {
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             margin-bottom: 30px;
-            color: var(--ai-text-secondary);
-            line-height: 1.6;
+            opacity: 0.9;
         }
-
+        
         .hero-stats {
             display: flex;
             justify-content: center;
@@ -241,83 +222,83 @@
             margin-bottom: 40px;
             flex-wrap: wrap;
         }
-
+        
         .stat-item {
             text-align: center;
         }
-
+        
         .stat-number {
             font-size: 2.5rem;
             font-weight: 700;
             color: var(--ai-primary);
             display: block;
         }
-
+        
         .stat-label {
             font-size: 1rem;
-            color: var(--ai-text-secondary);
+            opacity: 0.8;
         }
-
+        
         .hero-cta {
             display: flex;
             gap: 20px;
             justify-content: center;
             flex-wrap: wrap;
         }
-
+        
         .cta-btn {
-            padding: 16px 36px;
+            padding: 18px 40px;
             border: none;
             border-radius: 50px;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
         }
-
+        
         .cta-primary {
             background: var(--ai-gradient);
             color: #000;
             box-shadow: var(--ai-glow);
         }
-
+        
         .cta-primary:hover {
             transform: translateY(-3px);
             box-shadow: 0 0 40px rgba(0, 245, 255, 0.8);
         }
-
+        
         .cta-secondary {
             background: transparent;
-            color: var(--ai-text);
+            color: #fff;
             border: 2px solid var(--ai-primary);
         }
-
+        
         .cta-secondary:hover {
             background: rgba(0, 245, 255, 0.1);
             box-shadow: var(--ai-glow);
         }
-
         /* Section Styles */
+        
         .ai-section {
             padding: 100px 0;
             position: relative;
         }
-
+        
         .section-container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 30px;
         }
-
+        
         .section-header {
             text-align: center;
             margin-bottom: 80px;
         }
-
+        
         .section-title {
-            font-size: 2.8rem;
+            font-size: 3rem;
             font-weight: 700;
             margin-bottom: 20px;
             background: var(--ai-gradient);
@@ -325,23 +306,22 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
+        
         .section-subtitle {
             font-size: 1.3rem;
-            color: var(--ai-text-secondary);
-            max-width: 700px;
+            opacity: 0.8;
+            max-width: 600px;
             margin: 0 auto;
-            line-height: 1.6;
         }
-
         /* Skills Section */
+        
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 30px;
             margin-top: 60px;
         }
-
+        
         .skill-card {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(0, 245, 255, 0.2);
@@ -352,7 +332,7 @@
             position: relative;
             overflow: hidden;
         }
-
+        
         .skill-card::before {
             content: '';
             position: absolute;
@@ -363,52 +343,52 @@
             background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.1), transparent);
             transition: left 0.5s ease;
         }
-
+        
         .skill-card:hover::before {
             left: 100%;
         }
-
+        
         .skill-card:hover {
             transform: translateY(-10px);
             border-color: var(--ai-primary);
             box-shadow: var(--ai-glow);
         }
-
+        
         .skill-icon {
-            font-size: 3.5rem;
+            font-size: 4rem;
             margin-bottom: 25px;
             background: var(--ai-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
+        
         .skill-title {
             font-size: 1.5rem;
             font-weight: 600;
             margin-bottom: 15px;
             color: var(--ai-primary);
         }
-
+        
         .skill-description {
-            color: var(--ai-text-secondary);
+            opacity: 0.8;
             line-height: 1.6;
         }
-
         /* Curriculum Timeline */
+        
         .curriculum-timeline {
             position: relative;
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
         }
-
+        
         .timeline-item {
             display: flex;
             align-items: flex-start;
             margin-bottom: 60px;
             position: relative;
         }
-
+        
         .timeline-marker {
             flex-shrink: 0;
             width: 60px;
@@ -423,7 +403,7 @@
             margin-right: 30px;
             box-shadow: var(--ai-glow);
         }
-
+        
         .timeline-content {
             flex: 1;
             background: rgba(255, 255, 255, 0.05);
@@ -431,86 +411,85 @@
             border-radius: 15px;
             padding: 30px;
         }
-
+        
         .timeline-title {
             font-size: 1.5rem;
             font-weight: 600;
             margin-bottom: 15px;
             color: var(--ai-primary);
         }
-
+        
         .timeline-list {
             list-style: none;
         }
-
+        
         .timeline-list li {
             padding: 8px 0;
             padding-left: 20px;
             position: relative;
-            color: var(--ai-text-secondary);
+            opacity: 0.9;
         }
-
+        
         .timeline-list li::before {
             content: '▸';
             position: absolute;
             left: 0;
             color: var(--ai-primary);
         }
-
         /* Projects Showcase */
+        
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
             margin-top: 60px;
         }
-
+        
         .project-card {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(0, 245, 255, 0.2);
             border-radius: 20px;
-            padding: 30px;
+            padding: 40px;
             transition: all 0.3s ease;
         }
-
+        
         .project-card:hover {
             transform: translateY(-5px);
             box-shadow: var(--ai-glow);
         }
-
+        
         .project-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             margin-bottom: 20px;
         }
-
+        
         .project-title {
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: 600;
             color: var(--ai-primary);
         }
-
+        
         .project-difficulty {
             padding: 5px 15px;
             background: rgba(0, 245, 255, 0.2);
             border-radius: 20px;
             font-size: 0.9rem;
-            color: var(--ai-primary);
         }
-
+        
         .project-description {
-            color: var(--ai-text-secondary);
+            opacity: 0.8;
             margin-bottom: 20px;
             line-height: 1.6;
         }
-
+        
         .project-tech {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
         }
-
+        
         .tech-tag {
             padding: 5px 12px;
             background: rgba(124, 58, 237, 0.2);
@@ -518,14 +497,14 @@
             font-size: 0.9rem;
             color: var(--ai-accent);
         }
-
         /* Career Path */
+        
         .career-path {
             position: relative;
             max-width: 900px;
             margin: 0 auto;
         }
-
+        
         .career-level {
             display: flex;
             align-items: center;
@@ -536,100 +515,100 @@
             border-radius: 15px;
             transition: all 0.3s ease;
         }
-
+        
         .career-level:hover {
             background: rgba(0, 245, 255, 0.1);
             transform: translateX(10px);
         }
-
+        
         .career-icon {
-            width: 70px;
-            height: 70px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
             background: var(--ai-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.8rem;
+            font-size: 2rem;
             color: #000;
             margin-right: 30px;
             flex-shrink: 0;
         }
-
+        
         .career-info h3 {
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: 600;
             margin-bottom: 10px;
             color: var(--ai-primary);
         }
-
+        
         .career-salary {
             font-size: 1.2rem;
             color: var(--ai-secondary);
             font-weight: 600;
             margin-bottom: 10px;
         }
-
+        
         .career-description {
-            color: var(--ai-text-secondary);
+            opacity: 0.8;
         }
-
         /* Tools Grid */
+        
         .tools-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
             margin-top: 60px;
         }
-
+        
         .tool-item {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(0, 245, 255, 0.2);
             border-radius: 15px;
-            padding: 25px;
+            padding: 30px;
             text-align: center;
             transition: all 0.3s ease;
         }
-
+        
         .tool-item:hover {
             transform: scale(1.05);
             box-shadow: var(--ai-glow);
         }
-
+        
         .tool-logo {
-            font-size: 2.5rem;
+            font-size: 3rem;
             margin-bottom: 15px;
             color: var(--ai-primary);
         }
-
+        
         .tool-name {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: 600;
             margin-bottom: 10px;
             color: var(--ai-primary);
         }
-
+        
         .tool-category {
-            color: var(--ai-text-secondary);
+            opacity: 0.7;
             font-size: 0.9rem;
         }
-
         /* Testimonials */
+        
         .testimonials-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
             margin-top: 60px;
         }
-
+        
         .testimonial-item {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(0, 245, 255, 0.2);
             border-radius: 20px;
-            padding: 30px;
+            padding: 40px;
             position: relative;
         }
-
+        
         .testimonial-avatar {
             width: 60px;
             height: 60px;
@@ -642,122 +621,123 @@
             color: #000;
             margin-bottom: 20px;
         }
-
+        
         .testimonial-text {
             font-style: italic;
             margin-bottom: 20px;
-            color: var(--ai-text-secondary);
+            opacity: 0.9;
             line-height: 1.6;
         }
-
+        
         .testimonial-author {
             font-weight: 600;
             color: var(--ai-primary);
         }
-
+        
         .testimonial-role {
-            color: var(--ai-text-secondary);
+            opacity: 0.7;
             font-size: 0.9rem;
         }
 
-        /* Bonus Section */
-        .bonus-section {
-            padding: 100px 0;
-            background: radial-gradient(circle, rgba(0, 245, 255, 0.05) 0%, transparent 70%);
+        /*bonus*/
+         .bonus-section {
+            padding: 80px 0;
         }
-
+        
+        .bonus-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
         .bonus-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
             margin-top: 40px;
         }
-
+        
         .bonus-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(0, 245, 255, 0.2);
-            border-radius: 15px;
+            background: white;
+            border-radius: 10px;
             padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary-color);
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
         }
-
+        
         .bonus-card:hover {
             transform: translateY(-5px);
-            box-shadow: var(--ai-glow);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
         }
-
-        .bonus-badge {
-            display: inline-block;
-            background: var(--ai-gradient);
-            color: #000;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
+        
         .bonus-card h3 {
             font-size: 1.2rem;
             margin-bottom: 15px;
-            color: var(--ai-primary);
+            color: var(--dark-color);
             display: flex;
             align-items: center;
         }
-
+        
         .bonus-card h3 i {
             margin-right: 10px;
+            color: var(--primary-color);
         }
-
+        
         .bonus-card p {
-            color: var(--ai-text-secondary);
+            color: #666;
             font-size: 0.95rem;
-            line-height: 1.6;
         }
-
+        
+        .bonus-badge {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--text-dark);
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
         .course-specific-bonuses {
-            margin-top: 80px;
+            margin-top: 60px;
         }
-
+        
         .course-specific-bonuses h2 {
             text-align: center;
             margin-bottom: 40px;
-            font-size: 2.2rem;
-            color: var(--ai-text);
+            font-size: 1.8rem;
+            color: var(--dark-color);
         }
-
+        
         .course-specific-bonuses h2 span {
-            background: var(--ai-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--primary-color);
         }
-
         /* Enrollment */
+        
         .enrollment-section {
             padding: 100px 0;
             background: radial-gradient(circle, rgba(0, 245, 255, 0.1) 0%, transparent 70%);
         }
-
+        
         .enrollment-container {
-            max-width: 700px;
+            max-width: 600px;
             margin: 0 auto;
             text-align: center;
             padding: 0 20px;
         }
-
+        
         .enrollment-card {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(0, 245, 255, 0.2);
             border-radius: 25px;
-            padding: 60px 40px;
+            padding: 60px;
             box-shadow: 0 0 40px rgba(0, 245, 255, 0.2);
         }
-
+        
         .price-tag {
-            font-size: 3.5rem;
+            font-size: 4rem;
             font-weight: 800;
             background: var(--ai-gradient);
             -webkit-background-clip: text;
@@ -765,97 +745,79 @@
             background-clip: text;
             margin: 30px 0;
         }
-
-        .price-tag span {
-            font-size: 1.5rem;
-            font-weight: normal;
-        }
-
+        
         .features-list {
             list-style: none;
             margin: 30px 0;
-            text-align: left;
-            max-width: 400px;
-            margin: 30px auto;
         }
-
+        
         .features-list li {
-            padding: 12px 0;
-            color: var(--ai-text-secondary);
+            padding: 10px 0;
+            opacity: 0.9;
             position: relative;
-            padding-left: 30px;
+            padding-left: 25px;
         }
-
+        
         .features-list li::before {
             content: '✓';
             position: absolute;
             left: 0;
             color: var(--ai-primary);
             font-weight: bold;
-            font-size: 1.2rem;
         }
-
-        .slot-warning {
-            margin-top: 20px;
-            font-size: 0.9rem;
-            color: #ff6b6b;
-        }
-
-        .slot-warning i {
-            margin-right: 8px;
-        }
-
         /* Footer */
+        
         .ai-footer {
-            background: var(--ai-darker);
+            background: #0a0a0a;
             border-top: 1px solid rgba(0, 245, 255, 0.2);
             padding: 80px 0 40px;
         }
-
+        
         .footer-container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 30px;
         }
-
+        
         .footer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 40px;
             margin-bottom: 40px;
         }
-
+        
         .footer-section h3 {
             font-size: 1.3rem;
             font-weight: 600;
             margin-bottom: 20px;
             color: var(--ai-primary);
         }
-
+        
         .footer-links {
             list-style: none;
         }
-
+        
         .footer-links a {
-            color: var(--ai-text);
+            color: #fff;
             text-decoration: none;
-            color: var(--ai-text-secondary);
+            opacity: 0.8;
             transition: all 0.3s ease;
             display: block;
             padding: 8px 0;
         }
-
+        
         .footer-links a:hover {
+            opacity: 1;
             color: var(--ai-primary);
             transform: translateX(5px);
         }
-
+        
         .social-links {
             display: flex;
             gap: 15px;
             margin-top: 20px;
         }
-
+        
         .social-link {
             width: 40px;
             height: 40px;
@@ -867,118 +829,70 @@
             color: var(--ai-primary);
             transition: all 0.3s ease;
         }
-
+        
         .social-link:hover {
             background: var(--ai-primary);
             color: #000;
             transform: translateY(-3px);
         }
-
+        
         .footer-bottom {
             text-align: center;
             padding-top: 40px;
             border-top: 1px solid rgba(0, 245, 255, 0.1);
-            color: var(--ai-text-secondary);
+            opacity: 0.7;
         }
-
-        /* Animations */
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .section-title {
+                font-size: 2.5rem;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .career-level {
+                flex-direction: column;
+                text-align: center;
+            }
+            .career-icon {
+                margin: 0 0 20px 0;
+            }
+        }
+        /* Scroll animations */
+        
         .fade-in {
             opacity: 0;
             transform: translateY(30px);
             transition: all 0.6s ease;
         }
-
+        
         .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
-        }
-
-        /* Responsive */
-        @media (max-width: 968px) {
-            .hero-content h1 {
-                font-size: 3rem;
-            }
-            
-            .section-title {
-                font-size: 2.3rem;
-            }
-            
-            .nav-links ul {
-                gap: 20px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero-content p {
-                font-size: 1.2rem;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .nav-links {
-                display: none;
-            }
-            
-            .mobile-menu-btn {
-                display: block;
-            }
-            
-            .skills-grid,
-            .projects-grid,
-            .testimonials-container {
-                grid-template-columns: 1fr;
-            }
-            
-            .career-level {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .career-icon {
-                margin: 0 0 20px 0;
-            }
-            
-            .timeline-item {
-                flex-direction: column;
-            }
-            
-            .timeline-marker {
-                margin: 0 0 20px 0;
-            }
-            
-            .hero-cta {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .cta-btn {
-                width: 100%;
-                max-width: 300px;
-            }
         }
     </style>
 </head>
 
 <body>
     <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <nav class="ai-navbar transparent">
+        <div class="ai-nav-container">
             <div class="nav-logo">
                 <a href="index.html">
-                    <img src="Assets/images/Verita_Campus_Dark_Logo_(vertical).png" alt="Verita Logo">
-                </a>
+                    <img src="Assets/images/Verita_Campus_Dark_Logo_(vertical).png" alt="Verita Logo" class="ai-logo"></a>
             </div>
-            <div class="nav-links">
+            <div class="ai-nav-links">
                 <ul>
-                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" class="active">Home</a></li>
                     <li class="dropdown">
-                        <a href="#">Courses <i class="fas fa-chevron-down"></i></a>
+                        <a href="#">Courses <i class="fas fa-chevron-down ai"></i></a>
                         <div class="dropdown-content">
                             <a href="short_courses.html"><i class="fas fa-bolt"></i> Short Courses</a>
                             <a href="404Error.html"><i class="fas fa-road"></i> Verita Avenue</a>
@@ -987,37 +901,48 @@
                     <li><a href="associates.html">Acknowledgements</a></li>
                     <li class="dropdown">
                         <a href="benefits.html">Benefits <i class="fas fa-chevron-down"></i></a>
-                        <div class="dropdown-content">
-                            <a href="benefit-upskill.html"><i class="fa-solid fa-user-doctor"></i> Upskill & Earn Smarter</a>
-                            <a href="benefit-entrepreneurship.html"><i class="fas fa-lightbulb"></i> Entrepreneurship & Career Empowerment</a>
-                            <a href="benefit-mentorship.html"><i class="fa-solid fa-person-chalkboard"></i> Professional Mentorship</a>
-                            <a href="benefit-networking.html"><i class="fas fa-network-wired"></i> Networking Opportunities</a>
-                            <a href="benefit-global.html"><i class="fas fa-globe"></i> Global Community & Platforms</a>
-                            <a href="benefit-Portfolio-Revamp-&-Professional-Branding.html"><i class="fas fa-briefcase"></i> Portfolio Revamp & Branding</a>
+                        <div class="dropdown-content" style="width:400px;">
+                            <a href="benefit-upskill.html"><i class="fa-solid fa-user-doctor"></i>Upskill & Earn Smarter</a>
+                            <a href="benefit-entrepreneurship.html"><i class="fas fa-lightbulb"></i>Entrepreneurship & Career Empowerment </a>
+                            <a href="benefit-mentorship.html"><i class="fa-solid fa-person-chalkboard"></i>Professional mentorship</a>
+                            <a href="benefit-networking.html"><i class="fas fa-network-wired"></i>Networking Opportunities</a>
+                            <a href="benefit-global.html"><i class="fas fa-globe" ></i>Global community & Global platforms</a>
+                            <a href="benefit-Portfolio-Revamp-&-Professional-Branding.html"><i class="fas fa-globe" ></i>Portfolio Revamp & Professional Branding</a>
+
+
                         </div>
                     </li>
+
                     <li class="dropdown">
                         <a href="#">Community <i class="fas fa-chevron-down"></i></a>
                         <div class="dropdown-content">
-                            <a href="#"><i class="fas fa-graduation-cap"></i> Alumni</a>
-                            <a href="impact.html"><i class="fas fa-chart-line"></i> Impact</a>
-                            <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
-                            <a href="testimony.html"><i class="fas fa-quote-left"></i> Testimonials</a>
+                            <a href="#"><i class="fas fa-bolt"></i>Alumni</a>
+                            <a href="impact.html"><i class="fas fa-road"></i>Impact</a>
+                            <a href="blog.html"><i class="fas fa-road"></i>Blog</a>
+                            <a href="testimony.html"><i class="fas fa-road"></i>Testimony</a>
                         </div>
                     </li>
                     <li class="dropdown">
                         <a href="#">About Us <i class="fas fa-chevron-down"></i></a>
                         <div class="dropdown-content">
-                            <a href="about.html"><i class="fas fa-info-circle"></i> Who We Are</a>
-                            <a href="hub.html"><i class="fas fa-hubspot"></i> Hub</a>
+                            <a href="about.html"><i class="fas fa-bolt"></i>Who we Are</a>
+                            <a href="hub.html"><i class="fas fa-road"></i>Hub</a>
                         </div>
                     </li>
                 </ul>
             </div>
+            <!-- Search Button -->
             <div class="search-container">
-                <button class="search-btn">
-                    <i class="fas fa-search"></i>
-                </button>
+                <button class="search-btn ripple" id="searchToggle">
+        <i class="fas fa-search"></i>
+    </button>
+                <div class="search-box">
+                    <input type="text" placeholder="Search courses...">
+                    <button class="search-submit"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="auth-buttons" style="display:none;">
+                <button class="login-btn" onclick="window.location.href='login.html'"><i class="ri-login-circle-line"></i> Log In</button>
             </div>
             <div class="mobile-menu-btn">
                 <i class="fas fa-bars"></i>
@@ -1030,7 +955,7 @@
         <div class="hero-particles"></div>
         <div class="hero-content">
             <h1 class="fade-in">AI & Machine Learning Mastery</h1>
-            <p class="fade-in">Build Intelligent Systems That Transform Industries and Launch Your Career in Artificial Intelligence</p>
+            <p class="fade-in">Build Intelligent Systems That Transform Industries</p>
             <div class="hero-stats fade-in">
                 <div class="stat-item">
                     <span class="stat-number">95%</span>
@@ -1044,13 +969,9 @@
                     <span class="stat-number">50+</span>
                     <span class="stat-label">Projects</span>
                 </div>
-                <div class="stat-item">
-                    <span class="stat-number">$150</span>
-                    <span class="stat-label">Investment</span>
-                </div>
             </div>
             <div class="hero-cta fade-in">
-                <button class="cta-btn cta-primary" onclick="scrollToSection('enrollment')">Enroll Now</button>
+                <button class="cta-btn cta-primary" onclick="scrollToSection('skills')">Start Learning</button>
                 <button class="cta-btn cta-secondary" onclick="scrollToSection('curriculum')">View Curriculum</button>
             </div>
         </div>
@@ -1061,38 +982,38 @@
         <div class="section-container">
             <div class="section-header">
                 <h2 class="section-title fade-in">Master AI Fundamentals</h2>
-                <p class="section-subtitle fade-in">Develop cutting-edge skills in artificial intelligence, machine learning, and deep learning through our comprehensive 12-week program</p>
+                <p class="section-subtitle fade-in">Develop cutting-edge skills in artificial intelligence, machine learning, and deep learning</p>
             </div>
             <div class="skills-grid">
                 <div class="skill-card fade-in">
                     <div class="skill-icon"><i class="fas fa-brain"></i></div>
                     <h3 class="skill-title">Machine Learning</h3>
-                    <p class="skill-description">Master supervised, unsupervised, and reinforcement learning algorithms with real-world applications and industry projects.</p>
+                    <p class="skill-description">Master supervised, unsupervised, and reinforcement learning algorithms with real-world applications</p>
                 </div>
                 <div class="skill-card fade-in">
                     <div class="skill-icon"><i class="fas fa-network-wired"></i></div>
                     <h3 class="skill-title">Deep Learning</h3>
-                    <p class="skill-description">Build neural networks using TensorFlow, PyTorch, and Keras for computer vision, NLP, and predictive analytics.</p>
+                    <p class="skill-description">Build neural networks using TensorFlow, PyTorch, and Keras for computer vision and NLP</p>
                 </div>
                 <div class="skill-card fade-in">
                     <div class="skill-icon"><i class="fas fa-robot"></i></div>
                     <h3 class="skill-title">NLP & Chatbots</h3>
-                    <p class="skill-description">Create intelligent conversational AI, language processing systems, and sentiment analysis tools for real business applications.</p>
+                    <p class="skill-description">Create intelligent conversational AI and language processing systems</p>
                 </div>
                 <div class="skill-card fade-in">
                     <div class="skill-icon"><i class="fas fa-eye"></i></div>
                     <h3 class="skill-title">Computer Vision</h3>
-                    <p class="skill-description">Develop image recognition, object detection, and autonomous systems using cutting-edge computer vision techniques.</p>
+                    <p class="skill-description">Develop image recognition, object detection, and autonomous systems</p>
                 </div>
                 <div class="skill-card fade-in">
                     <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
                     <h3 class="skill-title">Data Science</h3>
-                    <p class="skill-description">Extract insights from big data using advanced analytics, statistical modeling, and visualization techniques.</p>
+                    <p class="skill-description">Extract insights from big data using advanced analytics and visualization</p>
                 </div>
                 <div class="skill-card fade-in">
                     <div class="skill-icon"><i class="fas fa-cloud"></i></div>
                     <h3 class="skill-title">Cloud AI</h3>
-                    <p class="skill-description">Deploy AI solutions on AWS, Azure, and Google Cloud platforms with MLOps practices for scalable production systems.</p>
+                    <p class="skill-description">Deploy AI solutions on AWS, Azure, and Google Cloud platforms</p>
                 </div>
             </div>
         </div>
@@ -1103,7 +1024,7 @@
         <div class="section-container">
             <div class="section-header">
                 <h2 class="section-title fade-in">12-Week Intensive Curriculum</h2>
-                <p class="section-subtitle fade-in">From Python basics to advanced AI deployment - a complete learning journey</p>
+                <p class="section-subtitle fade-in">From Python basics to advanced AI deployment</p>
             </div>
             <div class="curriculum-timeline">
                 <div class="timeline-item fade-in">
@@ -1111,10 +1032,10 @@
                     <div class="timeline-content">
                         <h3 class="timeline-title">Python & Data Foundations</h3>
                         <ul class="timeline-list">
-                            <li>Python programming for data science and AI applications</li>
-                            <li>NumPy, Pandas, and advanced data manipulation techniques</li>
-                            <li>Statistical analysis, probability, and data visualization</li>
-                            <li>Data cleaning, preprocessing, and feature engineering</li>
+                            <li>Python programming for data science</li>
+                            <li>NumPy, Pandas, and data manipulation</li>
+                            <li>Statistical analysis and visualization</li>
+                            <li>Introduction to Jupyter notebooks</li>
                         </ul>
                     </div>
                 </div>
@@ -1123,34 +1044,34 @@
                     <div class="timeline-content">
                         <h3 class="timeline-title">Machine Learning Fundamentals</h3>
                         <ul class="timeline-list">
-                            <li>Regression, classification, and clustering algorithms</li>
-                            <li>Decision trees, random forests, and ensemble methods</li>
-                            <li>Model evaluation, hyperparameter tuning, and cross-validation</li>
-                            <li>Scikit-learn mastery for practical ML solutions</li>
+                            <li>Supervised learning algorithms</li>
+                            <li>Unsupervised learning techniques</li>
+                            <li>Model evaluation and validation</li>
+                            <li>Feature engineering and selection</li>
                         </ul>
                     </div>
                 </div>
                 <div class="timeline-item fade-in">
                     <div class="timeline-marker">7-9</div>
                     <div class="timeline-content">
-                        <h3 class="timeline-title">Deep Learning & Neural Networks</h3>
+                        <h3 class="timeline-title">Deep Learning Mastery</h3>
                         <ul class="timeline-list">
-                            <li>Neural network architecture and backpropagation</li>
-                            <li>TensorFlow and PyTorch for deep learning projects</li>
-                            <li>Convolutional Neural Networks for computer vision</li>
-                            <li>Recurrent Neural Networks for sequence data</li>
+                            <li>Neural networks and architectures</li>
+                            <li>CNN for computer vision</li>
+                            <li>RNN and LSTM for sequences</li>
+                            <li>Transfer learning applications</li>
                         </ul>
                     </div>
                 </div>
                 <div class="timeline-item fade-in">
                     <div class="timeline-marker">10-12</div>
                     <div class="timeline-content">
-                        <h3 class="timeline-title">Advanced Applications & Deployment</h3>
+                        <h3 class="timeline-title">Advanced AI & Deployment</h3>
                         <ul class="timeline-list">
-                            <li>Natural Language Processing with Transformers</li>
-                            <li>Generative AI and GANs for creative applications</li>
-                            <li>Model deployment with Flask, FastAPI, and cloud platforms</li>
-                            <li>MLOps practices for production AI systems</li>
+                            <li>Natural language processing</li>
+                            <li>Reinforcement learning</li>
+                            <li>Model deployment and MLOps</li>
+                            <li>Capstone project presentation</li>
                         </ul>
                     </div>
                 </div>
@@ -1159,47 +1080,59 @@
     </section>
 
     <!-- Projects -->
-    <section class="ai-section" id="projects">
+    <section class="ai-section">
         <div class="section-container">
             <div class="section-header">
-                <h2 class="section-title fade-in">Real-World AI Projects</h2>
-                <p class="section-subtitle fade-in">Build a professional portfolio with industry-relevant AI applications</p>
+                <h2 class="section-title fade-in">Real-World Projects</h2>
+                <p class="section-subtitle fade-in">Build a portfolio that impresses employers</p>
             </div>
             <div class="projects-grid">
                 <div class="project-card fade-in">
                     <div class="project-header">
-                        <h3 class="project-title">Predictive Analytics System</h3>
+                        <h3 class="project-title">Sentiment Analysis System</h3>
                         <span class="project-difficulty">Intermediate</span>
                     </div>
-                    <p class="project-description">Build a machine learning model to predict customer churn for a telecom company using real-world datasets.</p>
+                    <p class="project-description">Build an AI system that analyzes customer reviews across multiple platforms and provides actionable insights.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">NLTK</span>
+                        <span class="tech-tag">TensorFlow</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">Autonomous Vehicle Simulator</h3>
+                        <span class="project-difficulty">Advanced</span>
+                    </div>
+                    <p class="project-description">Create a reinforcement learning agent that navigates complex traffic scenarios in a simulated environment.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">OpenAI Gym</span>
+                        <span class="tech-tag">Computer Vision</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">Medical Diagnosis AI</h3>
+                        <span class="project-difficulty">Advanced</span>
+                    </div>
+                    <p class="project-description">Develop a deep learning model that identifies diseases from medical imaging data with 95%+ accuracy.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">CNN</span>
+                        <span class="tech-tag">Transfer Learning</span>
+                        <span class="tech-tag">Medical Imaging</span>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-header">
+                        <h3 class="project-title">Recommendation Engine</h3>
+                        <span class="project-difficulty">Intermediate</span>
+                    </div>
+                    <p class="project-description">Build a Netflix-style recommendation system using collaborative filtering and matrix factorization.</p>
                     <div class="project-tech">
                         <span class="tech-tag">Scikit-learn</span>
-                        <span class="tech-tag">Pandas</span>
-                        <span class="tech-tag">Matplotlib</span>
-                    </div>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <h3 class="project-title">Image Recognition App</h3>
-                        <span class="project-difficulty">Advanced</span>
-                    </div>
-                    <p class="project-description">Develop a CNN model to classify images across 1000 categories with transfer learning techniques.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">TensorFlow</span>
-                        <span class="tech-tag">Keras</span>
-                        <span class="tech-tag">OpenCV</span>
-                    </div>
-                </div>
-                <div class="project-card fade-in">
-                    <div class="project-header">
-                        <h3 class="project-title">AI Chatbot</h3>
-                        <span class="project-difficulty">Advanced</span>
-                    </div>
-                    <p class="project-description">Create an intelligent chatbot using NLP techniques and deploy it to handle customer service inquiries.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">NLTK</span>
-                        <span class="tech-tag">Transformers</span>
-                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Surprise</span>
+                        <span class="tech-tag">MongoDB</span>
                     </div>
                 </div>
             </div>
@@ -1207,35 +1140,43 @@
     </section>
 
     <!-- Career Path -->
-    <section class="ai-section" id="career">
+    <section class="ai-section">
         <div class="section-container">
             <div class="section-header">
-                <h2 class="section-title fade-in">AI Career Pathways</h2>
-                <p class="section-subtitle fade-in">Launch your career in one of the fastest-growing technology fields</p>
+                <h2 class="section-title fade-in">AI Career Progression</h2>
+                <p class="section-subtitle fade-in">From junior data scientist to AI lead</p>
             </div>
             <div class="career-path">
                 <div class="career-level fade-in">
-                    <div class="career-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div class="career-icon">🚀</div>
                     <div class="career-info">
-                        <h3>Junior AI Engineer</h3>
-                        <div class="career-salary">$85,000 - $120,000</div>
-                        <p class="career-description">Entry-level positions focusing on implementing ML models, data preprocessing, and assisting with AI system development.</p>
+                        <h3>Junior Data Scientist</h3>
+                        <div class="career-salary">$800-1,200/month</div>
+                        <p class="career-description">Entry-level position focusing on data analysis and basic ML models</p>
                     </div>
                 </div>
                 <div class="career-level fade-in">
-                    <div class="career-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="career-icon">🧠</div>
                     <div class="career-info">
                         <h3>Machine Learning Engineer</h3>
-                        <div class="career-salary">$120,000 - $160,000</div>
-                        <p class="career-description">Design, build, and deploy machine learning systems at scale, working with cross-functional teams.</p>
+                        <div class="career-salary">$1,500-2,500/month</div>
+                        <p class="career-description">Build and deploy ML models for production systems</p>
                     </div>
                 </div>
                 <div class="career-level fade-in">
-                    <div class="career-icon"><i class="fas fa-crown"></i></div>
+                    <div class="career-icon">🎯</div>
                     <div class="career-info">
-                        <h3>AI Research Scientist</h3>
-                        <div class="career-salary">$150,000 - $250,000+</div>
-                        <p class="career-description">Conduct cutting-edge research, develop novel algorithms, and push the boundaries of artificial intelligence.</p>
+                        <h3>Senior AI Engineer</h3>
+                        <div class="career-salary">$3,000-5,000/month</div>
+                        <p class="career-description">Lead AI projects and mentor junior team members</p>
+                    </div>
+                </div>
+                <div class="career-level fade-in">
+                    <div class="career-icon">👑</div>
+                    <div class="career-info">
+                        <h3>AI Lead / Principal</h3>
+                        <div class="career-salary">$5,000-8,000+/month</div>
+                        <p class="career-description">Drive AI strategy and innovation across the organization</p>
                     </div>
                 </div>
             </div>
@@ -1243,221 +1184,204 @@
     </section>
 
     <!-- Tools -->
-    <section class="ai-section" id="tools">
+    <section class="ai-section">
         <div class="section-container">
             <div class="section-header">
-                <h2 class="section-title fade-in">Industry-Standard Tools</h2>
-                <p class="section-subtitle fade-in">Master the tools and technologies used by leading AI teams worldwide</p>
+                <h2 class="section-title fade-in">Industry-Leading Tools</h2>
+                <p class="section-subtitle fade-in">Master the tools professionals use daily</p>
             </div>
             <div class="tools-container">
                 <div class="tool-item fade-in">
-                    <div class="tool-logo"><i class="fab fa-python"></i></div>
-                    <h3 class="tool-name">Python</h3>
-                    <p class="tool-category">Programming Language</p>
+                    <div class="tool-logo">🐍</div>
+                    <div class="tool-name">Python</div>
+                    <div class="tool-category">Core Language</div>
                 </div>
                 <div class="tool-item fade-in">
-                    <div class="tool-logo"><i class="fas fa-project-diagram"></i></div>
-                    <h3 class="tool-name">TensorFlow</h3>
-                    <p class="tool-category">Deep Learning Framework</p>
+                    <div class="tool-logo">🔥</div>
+                    <div class="tool-name">PyTorch</div>
+                    <div class="tool-category">Deep Learning</div>
                 </div>
                 <div class="tool-item fade-in">
-                    <div class="tool-logo"><i class="fas fa-fire"></i></div>
-                    <h3 class="tool-name">PyTorch</h3>
-                    <p class="tool-category">Deep Learning Framework</p>
+                    <div class="tool-logo">📊</div>
+                    <div class="tool-name">TensorFlow</div>
+                    <div class="tool-category">ML Framework</div>
                 </div>
                 <div class="tool-item fade-in">
-                    <div class="tool-logo"><i class="fas fa-cogs"></i></div>
-                    <h3 class="tool-name">Scikit-learn</h3>
-                    <p class="tool-category">Machine Learning Library</p>
+                    <div class="tool-logo">🧮</div>
+                    <div class="tool-name">Scikit-learn</div>
+                    <div class="tool-category">ML Library</div>
                 </div>
                 <div class="tool-item fade-in">
-                    <div class="tool-logo"><i class="fas fa-database"></i></div>
-                    <h3 class="tool-name">Pandas</h3>
-                    <p class="tool-category">Data Analysis</p>
+                    <div class="tool-logo">☁️</div>
+                    <div class="tool-name">AWS SageMaker</div>
+                    <div class="tool-category">Cloud Platform</div>
                 </div>
                 <div class="tool-item fade-in">
-                    <div class="tool-logo"><i class="fab fa-aws"></i></div>
-                    <h3 class="tool-name">AWS SageMaker</h3>
-                    <p class="tool-category">Cloud ML Platform</p>
+                    <div class="tool-logo">📈</div>
+                    <div class="tool-name">Jupyter</div>
+                    <div class="tool-category">Development</div>
+                </div>
+                <div class="tool-item fade-in">
+                    <div class="tool-logo">🎨</div>
+                    <div class="tool-name">Matplotlib</div>
+                    <div class="tool-category">Visualization</div>
+                </div>
+                <div class="tool-item fade-in">
+                    <div class="tool-logo">🤖</div>
+                    <div class="tool-name">OpenAI API</div>
+                    <div class="tool-category">AI Services</div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Testimonials -->
-    <section class="ai-section" id="testimonials">
+    <section class="ai-section">
         <div class="section-container">
             <div class="section-header">
-                <h2 class="section-title fade-in">Student Success Stories</h2>
-                <p class="section-subtitle fade-in">Hear from our graduates who have transformed their careers with AI skills</p>
+                <h2 class="section-title fade-in">Success Stories</h2>
+                <p class="section-subtitle fade-in">Transforming careers with AI expertise</p>
             </div>
             <div class="testimonials-container">
                 <div class="testimonial-item fade-in">
-                    <div class="testimonial-avatar">JD</div>
-                    <p class="testimonial-text">"This course completely changed my career trajectory. I went from a data analyst to a machine learning engineer at a top tech company in just 6 months after completing the program."</p>
-                    <div class="testimonial-author">James D.</div>
-                    <div class="testimonial-role">Machine Learning Engineer at TechCorp</div>
+                    <div class="testimonial-avatar">DM</div>
+                    <p class="testimonial-text">"The course transformed my career from marketing to AI engineering. I'm now building recommendation systems at a fintech startup!"</p>
+                    <div class="testimonial-author">David Mwangi</div>
+                    <div class="testimonial-role">AI Engineer at FinTech Startup</div>
                 </div>
                 <div class="testimonial-item fade-in">
-                    <div class="testimonial-avatar">SM</div>
-                    <p class="testimonial-text">"The projects were challenging but incredibly rewarding. The portfolio I built during the course was the main reason I got hired as an AI specialist right after graduation."</p>
-                    <div class="testimonial-author">Sarah M.</div>
-                    <div class="testimonial-role">AI Specialist at InnovateAI</div>
+                    <div class="testimonial-avatar">SW</div>
+                    <p class="testimonial-text">"The hands-on projects gave me the confidence to lead my company's AI transformation. We're now processing 10TB of data daily!"</p>
+                    <div class="testimonial-author">Sarah Wanjiku</div>
+                    <div class="testimonial-role">Senior Data Scientist</div>
                 </div>
                 <div class="testimonial-item fade-in">
-                    <div class="testimonial-avatar">RK</div>
-                    <p class="testimonial-text">"The instructors were industry experts who provided real-world insights that you can't get from textbooks. The career support after the course was exceptional."</p>
-                    <div class="testimonial-author">Robert K.</div>
-                    <div class="testimonial-role">Data Scientist at FinanceHub</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bonus Section -->
-    <section class="bonus-section" id="bonus">
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title fade-in">Exclusive Course Bonuses</h2>
-                <p class="section-subtitle fade-in">Get more than just a course with these valuable extras</p>
-            </div>
-            <div class="bonus-grid">
-                <div class="bonus-card fade-in">
-                    <span class="bonus-badge">Bonus</span>
-                    <h3><i class="fas fa-book"></i> AI Resource Library</h3>
-                    <p>Access to our curated collection of books, research papers, and tutorials worth over $500.</p>
-                </div>
-                <div class="bonus-card fade-in">
-                    <span class="bonus-badge">Bonus</span>
-                    <h3><i class="fas fa-users"></i> Private Community Access</h3>
-                    <p>Join our exclusive community of AI practitioners for networking, collaboration, and support.</p>
-                </div>
-                <div class="bonus-card fade-in">
-                    <span class="bonus-badge">Bonus</span>
-                    <h3><i class="fas fa-briefcase"></i> Career Coaching</h3>
-                    <p>6 sessions with our career coaches to help you land your dream job in AI.</p>
-                </div>
-            </div>
-            <div class="course-specific-bonuses">
-                <h2><span>AI Course</span> Specific Bonuses</h2>
-                <div class="bonus-grid">
-                    <div class="bonus-card fade-in">
-                        <span class="bonus-badge">AI Exclusive</span>
-                        <h3><i class="fas fa-cloud"></i> $300 Cloud Credits</h3>
-                        <p>Free credits for AWS, Azure, and Google Cloud to practice deploying your models.</p>
-                    </div>
-                    <div class="bonus-card fade-in">
-                        <span class="bonus-badge">AI Exclusive</span>
-                        <h3><i class="fas fa-laptop-code"></i> Pre-built AI Templates</h3>
-                        <p>Collection of 15+ production-ready AI project templates to accelerate your learning.</p>
-                    </div>
-                    <div class="bonus-card fade-in">
-                        <span class="bonus-badge">AI Exclusive</span>
-                        <h3><i class="fas fa-graduation-cap"></i> Certification Exam Voucher</h3>
-                        <p>Free voucher for the Verita AI Professional Certification exam (value: $200).</p>
-                    </div>
+                    <div class="testimonial-avatar">KO</div>
+                    <p class="testimonial-text">"The NLP specialization helped me build chatbots for healthcare. We're improving patient outcomes across East Africa!"</p>
+                    <div class="testimonial-author">Kevin Otieno</div>
+                    <div class="testimonial-role">AI Product Manager</div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Enrollment -->
-    <section class="enrollment-section" id="enrollment">
+    <section class="enrollment-section">
         <div class="enrollment-container">
-            <div class="section-header">
-                <h2 class="section-title fade-in">Enroll in AI Mastery Program</h2>
-                <p class="section-subtitle fade-in">Limited seats available for our next cohort starting October 15, 2023</p>
-            </div>
             <div class="enrollment-card fade-in">
-                <h2>Complete AI Program</h2>
-                <div class="price-tag">$150 <span>/one-time</span></div>
+                <h2 class="section-title">Start Your AI Journey</h2>
+                <p class="section-subtitle">Join the AI revolution that's transforming industries</p>
+                <div class="price-tag">$150<span>(20% Off)</span></div>
                 <ul class="features-list">
-                    <li>12 weeks of intensive AI training</li>
-                    <li>50+ hands-on projects and exercises</li>
-                    <li>Personalized feedback from industry experts</li>
-                    <li>Career support and job placement assistance</li>
-                    <li>Lifetime access to course materials and updates</li>
-                    <li>All exclusive bonuses included</li>
+                    <li>12-week intensive program</li>
+                    <li>50+ hands-on projects</li>
+                    <li>Industry mentorship</li>
+                    <li>Job placement support</li>
+                    <li>Lifetime community access</li>
                 </ul>
-                <button class="cta-btn cta-primary">Enroll Now</button>
-                <p class="slot-warning"><i class="fas fa-exclamation-circle"></i> Only 15 spots remaining at this price</p>
+                <button class="cta-btn cta-primary" onclick="scrollToSection('footer')">Secure Your Spot</button>
+                <p style="margin-top: 20px; font-size: 0.9rem; color: rgb(232, 0, 0);"><i class="fas fa-info-circle"></i> 25 Slots left</p>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="ai-footer">
+    <footer class="ai-footer" id="footer">
         <div class="footer-container">
             <div class="footer-grid">
                 <div class="footer-section">
-                    <h3>Verita Campus</h3>
-                    <p>Empowering the next generation of AI professionals through industry-relevant education and hands-on training.</p>
-                    <div class="social-links">
-                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-                    </div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="short_courses.html">Courses</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="benefits.html">Benefits</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
                 </div>
                 <div class="footer-section">
-                    <h3>Courses</h3>
+                    <h3>AI Courses</h3>
                     <ul class="footer-links">
-                        <li><a href="#">AI & Machine Learning</a></li>
-                        <li><a href="#">Data Science</a></li>
-                        <li><a href="#">Web Development</a></li>
-                        <li><a href="#">Cybersecurity</a></li>
-                        <li><a href="#">Cloud Computing</a></li>
+                        <li><a href="#">Machine Learning</a></li>
+                        <li><a href="#">Deep Learning</a></li>
+                        <li><a href="#">NLP Specialist</a></li>
+                        <li><a href="#">Computer Vision</a></li>
+                        <li><a href="#">AI Ethics</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h3>Resources</h3>
                     <ul class="footer-links">
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">FAQ</a></li>
-                        <li><a href="#">Scholarships</a></li>
-                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">AI Blog</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Webinars</a></li>
+                        <li><a href="#">Community</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h3>Legal</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Terms of Service</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Refund Policy</a></li>
-                        <li><a href="#">Accessibility</a></li>
-                    </ul>
+                    <h3>Connect</h3>
+                    <p style="opacity: 0.8; margin-bottom: 20px;">Join our AI community</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2023 Verita Campus. All rights reserved.</p>
+                <p>&copy; 2025 Verita Campus AI Academy. All rights reserved. | info@veritacampus.com</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Scroll animation
-        function checkFade() {
-            const elements = document.querySelectorAll('.fade-in');
-            elements.forEach(element => {
-                const elementTop = element.getBoundingClientRect().top;
-                const elementBottom = element.getBoundingClientRect().bottom;
-                const isVisible = (elementTop < window.innerHeight - 100) && (elementBottom > 0);
-                if (isVisible) {
-                    element.classList.add('visible');
-                }
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
             });
         }
 
-        // Scroll to section
-        function scrollToSection(sectionId) {
-            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
-        }
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            checkFade();
-            window.addEventListener('scroll', checkFade);
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.ai-navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(15, 15, 35, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(15, 15, 35, 0.95)';
+            }
+        });
+
+        // Smooth scroll for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
         });
     </script>
 </body>

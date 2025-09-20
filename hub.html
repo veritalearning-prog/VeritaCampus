@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="shortcut icon" type="image/png" href="assets/images/Verita Logo Symbol.png" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
     <link rel="stylesheet" href="assets/css/main.css">
 
     <style>
@@ -599,33 +601,21 @@
                         </div>
                     </li>
                     <li><a href="associates.html">Acknowledgements</a></li>
-                    <li class="dropdown">
-                        <a href="benefits.html">Benefits <i class="fas fa-chevron-down"></i></a>
-                        <div class="dropdown-content" style="width:400px;">
-                            <a href="benefit-upskill.html"><i class="fa-solid fa-user-doctor"></i>Upskill & Earn Smarter</a>
-                            <a href="benefit-entrepreneurship.html"><i class="fas fa-lightbulb"></i>Entrepreneurship & Career Empowerment </a>
-                            <a href="benefit-mentorship.html"><i class="fa-solid fa-person-chalkboard"></i>Professional mentorship</a>
-                            <a href="benefit-networking.html"><i class="fas fa-network-wired"></i>Networking Opportunities</a>
-                            <a href="benefit-global.html"><i class="fas fa-globe" ></i>Global community & Global platforms</a>
-
-
-                        </div>
-                    </li>
 
                     <li class="dropdown">
                         <a href="#">Community <i class="fas fa-chevron-down"></i></a>
                         <div class="dropdown-content">
-                            <a href="#"><i class="fas fa-bolt"></i>Alumni</a>
-                            <a href="impact.html"><i class="fas fa-road"></i>Impact</a>
-                            <a href="blog.html"><i class="fas fa-road"></i>Blog</a>
-                            <a href="testimony.html"><i class="fas fa-road"></i>Testimonals</a>
+                            <a href="alumni.html"><i class="fas ri-community-fill"></i>Alumni</a>
+                            <a href="impact.html"><i class="fas ri-hand-coin-fill"></i>Impact</a>
+                            <a href="blog.html"><i class="fas ri-file-list-3-fill"></i>Blog</a>
+                            <a href="testimony.html"><i class="fas ri-megaphone-line"></i>Testimonals</a>
                         </div>
                     </li>
                     <li class="dropdown">
                         <a href="#">About Us <i class="fas fa-chevron-down"></i></a>
                         <div class="dropdown-content">
-                            <a href="about.html"><i class="fas fa-bolt"></i>Who we Are</a>
-                            <a href="hub.html"><i class="fas fa-road"></i>Hub</a>
+                            <a href="about.html"><i class="fa-solid fa-building"></i>Who we Are</a>
+                            <a href="hub.html"><i class="fa-solid fa-location-dot"></i>Hubs</a>
                         </div>
                     </li>
                 </ul>
@@ -658,7 +648,7 @@
 
                 <div class="world-map-container">
                     <img src="assets/images/images/world_map white.png" alt="World Map with Verita Hub Locations" class="world-map">
-                    <div class="location-dots">
+                    <div class="location-dots" style="display: none;">
                         <div class="dot" style="top: 50%; left: 75%;" data-city="Hong Kong"></div>
                         <div class="dot" style="top: 63%; left: 48.5%;" data-city="Lagos"></div>
                         <div class="dot" style="top: 68%; left: 57%;" data-city="Nairobi"></div>
@@ -760,93 +750,97 @@
     </section>
 
     <!-- Hub Locations Section -->
-    <section class="hub-locations-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Our <span>Hub</span> Locations</h2>
-                <p>Find a Verita Tech Hub near you</p>
+<section class="hub-locations-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our <span>Hub</span> Locations</h2>
+            <p>Find a Verita Tech Hub near you</p>
+        </div>
+
+        <div class="locations-grid">
+           <div class="location-card">
+                <div class="location-image">
+                    <img src="assets/images/hubs/Berkeley.webp" alt="Verita Tamale Hub">
+                </div>
+                <div class="location-info">
+                    <h3>Berkely</h3>
+                    <p>CALIFORNIA</p>
+                </div>
+            </div>
+            
+            <div class="location-card">
+                <div class="location-image">
+                    <img src="assets/images/hubs/tamale-pic.webp" alt="Verita Tamale Hub">
+                </div>
+                <div class="location-info">
+                    <h3>Tamale</h3>
+                    <p>GHANA</p>
+                </div>
             </div>
 
-            <div class="locations-grid">
-                <div class="location-card">
-                    <div class="location-image">
-                        <img src="assets/images/hubs/accra.jpg" alt="Verita Accra Hub">
-                    </div>
-                    <div class="location-info">
-                        <h3>Accra</h3>
-                        <p>GHANA</p>
-                        <a href="#" class="location-link" style="display:none;">View Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
+            <div class="location-card">
+                <div class="location-image">
+                    <img src="assets/images/hubs/eldoret.jpg" alt="Verita Eldoret Hub">
                 </div>
-
-                <div class="location-card">
-                    <div class="location-image">
-                        <img src="assets/images/hubs/nairobi.jpg" alt="Verita Nairobi Hub">
-                    </div>
-                    <div class="location-info">
-                        <h3>Nairobi</h3>
-                        <p>KENYA</p>
-                        <a href="#" class="location-link" style="display:none;">View Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
+                <div class="location-info">
+                    <h3>Eldoret</h3>
+                    <p>KENYA</p>
                 </div>
+            </div>
 
-                <div class="location-card">
-                    <div class="location-image">
-                        <img src="assets/images/hubs/lagos.jpg" alt="Verita Lagos Hub">
-                    </div>
-                    <div class="location-info">
-                        <h3>Lagos</h3>
-                        <p>NIGERIA</p>
-                        <a href="#" class="location-link" style="display:none;">View Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
+            <div class="location-card">
+                <div class="location-image">
+                    <img src="assets/images/hubs/Ibadan.webp" alt="Verita Ibadan Hub">
                 </div>
-
-                <div class="location-card">
-                    <div class="location-image">
-                        <img src="assets/images/hubs/johannesburg.jpg" alt="Verita Johannesburg Hub">
-                    </div>
-                    <div class="location-info">
-                        <h3>Johannesburg</h3>
-                        <p>SOUTH AFRICA</p>
-                        <a href="#" class="location-link" style="display:none;">View Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
+                <div class="location-info">
+                    <h3>Ibadan</h3>
+                    <p>NIGERIA</p>
                 </div>
+            </div>
 
-                <div class="location-card">
-                    <div class="location-image">
-                        <img src="assets/images/hubs/cairo.jpg" alt="Verita Cairo Hub">
-                    </div>
-                    <div class="location-info">
-                        <h3>Cairo</h3>
-                        <p>EGYPT</p>
-                        <a href="#" class="location-link" style="display:none;">View Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
+            <div class="location-card">
+                <div class="location-image">
+                    <img src="assets/images/hubs/mafikeng.jpg" alt="Verita Mafikeng Hub">
                 </div>
-
-                <div class="location-card">
-                    <div class="location-image">
-                        <img src="assets/images/hubs/kigali.jpg" alt="Verita Kigali Hub">
-                    </div>
-                    <div class="location-info">
-                        <h3>Kigali</h3>
-                        <p>RWANDA</p>
-                        <a href="#" class="location-link" style="display:none;">View Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
+                <div class="location-info">
+                    <h3>Mafikeng</h3>
+                    <p>SOUTH AFRICA</p>
                 </div>
+            </div>
 
-                <div class="location-card">
-                    <div class="location-image">
-                        <img src="assets/images/hubs/casablanca.jpg" alt="Verita Casablanca Hub">
-                    </div>
-                    <div class="location-info">
-                        <h3>Casablanca</h3>
-                        <p>MOROCCO</p>
-                        <a href="#" class="location-link" style="display:none;">View Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
+            <div class="location-card">
+                <div class="location-image">
+                    <img src="assets/images/hubs/asyut.jpg" alt="Verita Asyut Hub">
+                </div>
+                <div class="location-info">
+                    <h3>Asyut</h3>
+                    <p>EGYPT</p>
+                </div>
+            </div>
+
+            <div class="location-card">
+                <div class="location-image">
+                    <img src="assets/images/hubs/huye.jpg" alt="Verita Huye Hub">
+                </div>
+                <div class="location-info">
+                    <h3>Huye</h3>
+                    <p>RWANDA</p>
+                </div>
+            </div>
+
+            <div class="location-card">
+                <div class="location-image">
+                    <img src="assets/images/hubs/fes.jpg" alt="Verita Fes Hub">
+                </div>
+                <div class="location-info">
+                    <h3>Fes</h3>
+                    <p>MOROCCO</p>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
+
 
     <!-- Hub CTA Section -->
     <section class="hub-cta-section">

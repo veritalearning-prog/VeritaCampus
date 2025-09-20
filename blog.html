@@ -9,6 +9,7 @@
     <link rel="shortcut icon" type="image/png" href="assets/images/Verita Logo Symbol.png" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
     <link rel="stylesheet" href="assets/css/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         /* Navigation Bar */
         
@@ -668,6 +669,236 @@
             transition: 0.8s;
             opacity: 90%;
         }
+
+        /* Blog Template Styles */
+.blog-template {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 40px;
+}
+
+.blog-header-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.blog-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.blog-topic-badge {
+  background: var(--secondary-color);
+  color: var(--text-dark);
+  padding: 5px 15px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.blog-date {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.blog-title {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  color: var(--dark-color);
+  line-height: 1.3;
+}
+
+.blog-author {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.author-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
+  object-fit: cover;
+}
+
+.author-info h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.author-info p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.blog-content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.blog-content h2, 
+.blog-content h3 {
+  margin-top: 30px;
+  color: var(--primary-color);
+}
+
+.blog-content blockquote {
+  border-left: 4px solid var(--secondary-color);
+  padding-left: 20px;
+  margin: 25px 0;
+  font-style: italic;
+  color: #555;
+}
+
+.blog-content img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.blog-tag {
+  background: #f0f0f0;
+  color: #555;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.blog-actions {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.action-btn:hover {
+  color: var(--primary-color);
+}
+
+/* Newsletter Section */
+.newsletter-section {
+  background: var(--light-color);
+  padding: 60px 0;
+  margin: 40px 0;
+}
+
+.newsletter-container {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.newsletter-container h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: var(--dark-color);
+}
+
+.newsletter-container p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  max-width: 500px;
+  margin: 0 auto 15px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 15px 20px;
+  border-radius: 30px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+}
+
+.newsletter-form button {
+  padding: 15px 30px;
+  border-radius: 30px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.newsletter-form button:hover {
+  background: var(--dark-color);
+}
+
+.newsletter-note {
+  font-size: 0.9rem !important;
+  color: #999 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .blog-template {
+    padding: 15px;
+  }
+  
+  .blog-header-image {
+    height: 250px;
+  }
+  
+  .blog-title {
+    font-size: 1.8rem;
+  }
+  
+  .blog-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .newsletter-form {
+    flex-direction: column;
+  }
+  
+  .newsletter-form button {
+    width: 100%;
+  }
+}
         
         @keyframes fadeIn {
             from {
@@ -692,6 +923,30 @@
             .filter-dropdown {
                 width: 100%;
             }
+        }
+        
+        /* Loading spinner */
+        .loader {
+            display: none;
+            border: 5px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 5px solid var(--primary-color);
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 40px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            grid-column: 1 / -1;
+            display: none;
         }
     </style>
 </head>
@@ -724,8 +979,6 @@
                             <a href="benefit-networking.html"><i class="fas fa-network-wired"></i>Networking Opportunities</a>
                             <a href="benefit-global.html"><i class="fas fa-globe" ></i>Global community & Global platforms</a>
                             <a href="benefit-Portfolio-Revamp-&-Professional-Branding.html"><i class="fas ri-attachment-line"></i>Portfolio Revamp & Professional Branding</a>
-
-
                         </div>
                     </li>
 
@@ -779,249 +1032,82 @@
     <!-- Blog Filters -->
     <div class="blog-filters">
         <div class="search-container" style="left:-20px;">
-            <input type="text" class="search-input" placeholder="Search articles...">
-            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" id="blogSearch" placeholder="Search articles...">
+            <i class="fas fa-search search-icon" id="searchTrigger"></i>
             <div class="search-results" style="display:none;"></div>
         </div>
 
         <div class="filter-dropdown">
-            <button class="filter-btn">All Topics <i class="fas fa-chevron-down"></i></button>
-            <div class="filter-content">
-                <a href="#">All Topics</a>
-                <a href="#">CAD Designs</a>
-                <a href="#">Impact To Society</a>
-                <a href="#">Verita Unison</a>
-                <a href="#">Careers of the Future</a>
-                <a href="#">Software Engineering</a>
-                <a href="#">Leaders in Tech</a>
-                <a href="#">Data Science</a>
-                <a href="#">Cloud Computing</a>
-                <a href="#">Virtual Assistant</a>
-                <a href="#">Founder Features</a>
-                <a href="#">Community Initiatives</a>
-                <a href="#">Data Analytics</a>
-                <a href="#">Success Stories</a>
-                <a href="#">Webinars</a>
-                <a href="#">Tech Insights</a>
-                <a href="#">Women in Tech</a>
-                <a href="#">Career Accelerator</a>
-                <a href="#">AI Career Essentials</a>
-                <a href="#">Verita Avenue</a>
-                <a href="#">Finance</a>
+            <button class="filter-btn" data-filter="topic">All Topics <i class="fas fa-chevron-down"></i></button>
+            <div class="filter-content" id="topicFilter">
+                <a href="#" data-value="all">All Topics</a>
+                <a href="#" data-value="CAD Designs">CAD Designs</a>
+                <a href="#" data-value="Impact To Society">Impact To Society</a>
+                <a href="#" data-value="Verita Unison">Verita Unison</a>
+                <a href="#" data-value="Careers of the Future">Careers of the Future</a>
+                <a href="#" data-value="Software Engineering">Software Engineering</a>
+                <a href="#" data-value="Leaders in Tech">Leaders in Tech</a>
+                <a href="#" data-value="Data Science">Data Science</a>
+                <a href="#" data-value="Cloud Computing">Cloud Computing</a>
+                <a href="#" data-value="Virtual Assistant">Virtual Assistant</a>
+                <a href="#" data-value="Founder Features">Founder Features</a>
+                <a href="#" data-value="Community Initiatives">Community Initiatives</a>
+                <a href="#" data-value="Data Analytics">Data Analytics</a>
+                <a href="#" data-value="Success Stories">Success Stories</a>
+                <a href="#" data-value="Webinars">Webinars</a>
+                <a href="#" data-value="Tech Insights">Tech Insights</a>
+                <a href="#" data-value="Women in Tech">Women in Tech</a>
+                <a href="#" data-value="Career Accelerator">Career Accelerator</a>
+                <a href="#" data-value="AI Career Essentials">AI Career Essentials</a>
+                <a href="#" data-value="Verita Avenue">Verita Avenue</a>
+                <a href="#" data-value="Finance">Finance</a>
             </div>
         </div>
 
         <div class="filter-dropdown">
-            <button class="filter-btn">All Courses <i class="fas fa-chevron-down"></i></button>
-            <div class="filter-content">
-                <a href="#">All Courses</a>
-                <a href="#">Data Science & Analysis</a>
-                <a href="#">Digital Marketing</a>
-                <a href="#">Business Management</a>
-                <a href="#">Finance & Accounting</a>
-                <a href="#">Software & IT</a>
-                <a href="#">Graphic Design</a>
-                <a href="#">Salesforce Administrator</a>
-                <a href="#">Most Marketable Courses</a>
-                <a href="#">Career Guidance</a>
-                <a href="#">Other</a>
+            <button class="filter-btn" data-filter="course">All Courses <i class="fas fa-chevron-down"></i></button>
+            <div class="filter-content" id="courseFilter">
+                <a href="#" data-value="all">All Courses</a>
+                <a href="#" data-value="Data Science & Analysis">Data Science & Analysis</a>
+                <a href="#" data-value="Digital Marketing">Digital Marketing</a>
+                <a href="#" data-value="Business Management">Business Management</a>
+                <a href="#" data-value="Finance & Accounting">Finance & Accounting</a>
+                <a href="#" data-value="Software & IT">Software & IT</a>
+                <a href="#" data-value="Graphic Design">Graphic Design</a>
+                <a href="#" data-value="Salesforce Administrator">Salesforce Administrator</a>
+                <a href="#" data-value="Most Marketable Courses">Most Marketable Courses</a>
+                <a href="#" data-value="Career Guidance">Career Guidance</a>
+                <a href="#" data-value="Other">Other</a>
             </div>
         </div>
 
         <div class="filter-dropdown">
-            <button class="filter-btn">All Dates <i class="fas fa-chevron-down"></i></button>
-            <div class="filter-content">
-                <a href="#">All Dates</a>
-                <a href="#">This Year</a>
-                <a href="#">Last Year</a>
-                <a href="#">Last 3 Months</a>
-                <a href="#">Last 6 Months</a>
-                <a href="#">Custom Range</a>
+            <button class="filter-btn" data-filter="date">All Dates <i class="fas fa-chevron-down"></i></button>
+            <div class="filter-content" id="dateFilter">
+                <a href="#" data-value="all">All Dates</a>
+                <a href="#" data-value="this-year">This Year</a>
+                <a href="#" data-value="last-year">Last Year</a>
+                <a href="#" data-value="last-3-months">Last 3 Months</a>
+                <a href="#" data-value="last-6-months">Last 6 Months</a>
+                <a href="#" data-value="custom">Custom Range</a>
             </div>
         </div>
     </div>
 
-    <!-- Blog Grid -->
-    <div class="blog-grid">
-        <!-- Blog Card 1 -->
-        <div class="blog-card" data-topic="Verita Unison" data-course="Other" data-date="2020-05-15">
-            <div class="blog-image">
-                <img src="assets/images/Packages/Blog/Data-Science2.jpeg" alt="Blog Post">
-                <div class="blog-date">
-                    <span>15</span>
-                    <span>Jun</span>
-                </div>
-            </div>
-            <div class="blog-content">
-                <span class="blog-topic">Meet Our Learners</span>
-                <h3>How Sarah transitioned from teaching to data science</h3>
-                <p>Sarah shares her journey of upskilling and landing her dream job as a data analyst in just 6 months...</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
+    <!-- Blog Container with Loading Spinner -->
+    <section class="blog-container" id="blogContainer">
+        <div class="loader" id="blogLoader"></div>
+        <div class="no-results" id="noResults">
+            <h3>No blog posts found</h3>
+            <p>Try adjusting your search or filters</p>
         </div>
-
-        <!-- Blog Card 2 -->
-        <div class="blog-card" data-topic="Careers of the Future" data-course="Career Guidance" data-date="2024-11-10">
-            <div class="blog-image">
-                <img src="assets/images/Packages/Digital-Africa.jpg" alt="Blog Post">
-                <div class="blog-date">
-                    <span>10</span>
-                    <span>Jun</span>
-                </div>
-            </div>
-            <div class="blog-content">
-                <span class="blog-topic">Careers of the Future</span>
-                <h3>Top 5 emerging tech careers in Africa for 2025</h3>
-                <p>Discover the fastest growing tech careers and the skills you need to prepare for them...</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Blog Card 3 -->
-        <div class="blog-card" data-topic="Software Engineering" data-course="Software & IT" data-date="2025-04-05">
-            <div class="blog-image">
-                <img src="assets/images/Packages/Blog/Web-Application.jpeg" alt="Blog Post">
-                <div class="blog-date">
-                    <span>05</span>
-                    <span>Jun</span>
-                </div>
-            </div>
-            <div class="blog-content">
-                <span class="blog-topic">Software Engineering</span>
-                <h3>Building your first web app: A beginner's guide</h3>
-                <p>Step-by-step tutorial to create your first web application using HTML, CSS and JavaScript...</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Blog Card 4 -->
-        <div class="blog-card" data-topic="Women in Tech" data-course="Software & IT" data-date="2025-06-28">
-            <div class="blog-image">
-                <img src="assets/images/Packages/Blog/Women-in-tech.jpeg" alt="Blog Post">
-                <div class="blog-date">
-                    <span>28</span>
-                    <span>May</span>
-                </div>
-            </div>
-            <div class="blog-content">
-                <span class="blog-topic">Women in Tech</span>
-                <h3>Breaking barriers: African women in STEM</h3>
-                <p>Profiles of inspiring African women making waves in science, technology, engineering and mathematics...</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Blog Card 5 -->
-        <div class="blog-card" data-topic="Data Analytics" data-course="Data Science & Analysis" data-date="2024-06-20">
-            <div class="blog-image">
-                <img src="assets/images/Packages/Blog/Data-Science-python.jpeg" alt="Blog Post">
-                <div class="blog-date">
-                    <span>20</span>
-                    <span>May</span>
-                </div>
-            </div>
-            <div class="blog-content">
-                <span class="blog-topic">Data Science</span>
-                <h3>Python for data analysis: Essential libraries</h3>
-                <p>Learn about the must-know Python libraries for anyone starting their data science journey...</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Blog Card 6 -->
-        <div class="blog-card" data-topic="Success Stories" data-course="Other" data-date="2025-03-15">
-            <div class="blog-image">
-                <img src="assets/images/Packages/Blog/how_to_get_job_in_google.jpeg" alt="Blog Post">
-                <div class="blog-date">
-                    <span>15</span>
-                    <span>March</span>
-                </div>
-            </div>
-            <div class="blog-content">
-                <span class="blog-topic">Success Stories</span>
-                <h3>From Verita to Google: Michael's journey</h3>
-                <p>How Michael leveraged his Verita education to land a role at one of the world's top tech companies...</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Blog Card 7 -->
-        <div class="blog-card" data-topic="Career Accelerator" data-course="Software & IT" data-date="2024-11-10">
-            <div class="blog-image">
-                <img src="assets/images/Packages/Blog/web-developer-portfolio.png" alt="Blog Post">
-                <div class="blog-date">
-                    <span>10</span>
-                    <span>Nov</span>
-                </div>
-            </div>
-            <div class="blog-content">
-                <span class="blog-topic">Career Accelerator</span>
-                <h3>How to build a standout tech portfolio</h3>
-                <p>Expert tips on creating a portfolio that will get you noticed by employers and clients...</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Blog Card 8 -->
-        <div class="blog-card" data-topic="Webinars" data-course="Software & IT" data-date="2024-09-17">
-            <div class="blog-image">
-                <img src="assets/images/Packages/Blog/cloud2.jpeg" alt="Blog Post">
-                <div class="blog-date">
-                    <span>17</span>
-                    <span>Sep</span>
-                </div>
-            </div>
-            <div class="blog-content">
-                <span class="blog-topic">Webinars</span>
-                <h3>Upcoming webinar: Cloud computing basics</h3>
-                <p>Join our free webinar to learn the fundamentals of cloud computing and career opportunities...</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Blog Card 9 -->
-        <div class="blog-card" data-topic="Careers of the Future" data-course="Other" data-date="2024-11-25">
-            <div class="blog-image">
-                <img src="assets/images/Packages/Blog/Technology.jpg" alt="Blog Post">
-                <div class="blog-date">
-                    <span>28</span>
-                    <span>Apr</span>
-                </div>
-            </div>
-            <div class="blog-content">
-                <span class="blog-topic">Tech Insights</span>
-                <h3>The future of AI in African businesses</h3>
-                <p>How artificial intelligence is transforming industries across the African continent...</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-
-        <!-- Blog Card 10 -->
-        <div class="blog-card" data-topic="Careers of the Future" data-course="Other" data-date="2024-11-25">
-            <div class="blog-image">
-                <img src="assets/images/Packages/Blog/Finance.jpeg" alt="Blog Post">
-                <div class="blog-date">
-                    <span>22</span>
-                    <span>Apr</span>
-                </div>
-            </div>
-            <div class="blog-content">
-                <span class="blog-topic">Finance</span>
-                <h3>Financial literacy for professionals</h3>
-                <p>Essential money management skills every tech professional should know...</p>
-                <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Pagination -->
-    <div class="pagination">
-        <button class="page-btn page-prev" style="border: none; background:none; margin-right:20px;"><i class="fas fa-chevron-left" style="margin-right: 5px;"></i> Previous</button>
-        <button class="page-btn active">1</button>
-        <button class="page-btn">2</button>
-        <button class="page-btn">3</button>
-        <button class="page-btn">4</button>
-        <button class="page-btn page-next" style="border: none; background:none; margin-left:15px;">Next <i class="fas fa-chevron-right" style="margin-left: 5px;"></i></button>
+        <div class="blog-grid" id="blogGrid"></div>
+    </section>
+<!-- Pagination -->
+    <div class="pagination" id="pagination">
+        <button class="page-btn page-prev" id="prevPage" style="border: none; background:none; margin-right:20px;"><i class="fas fa-chevron-left" style="margin-right: 5px;"></i> Previous</button>
+        <div id="pageNumbers"></div>
+        <button class="page-btn page-next" id="nextPage" style="border: none; background:none; margin-left:15px;">Next <i class="fas fa-chevron-right" style="margin-left: 5px;"></i></button>
     </div>
 
     <!-- Impact Scroller -->
@@ -1032,131 +1118,8 @@
         </div>
 
         <div class="impact-slider">
-            <div class="impact-track">
-                <!-- Impact Slide 1 -->
-                <div class="impact-slide">
-                    <div class="impact-card">
-                        <div class="impact-image">
-                            <img src="assets/images/impact/student1.jpg" alt="Sarah Johnson">
-                            <div class="impact-date">
-                                <span>15</span>
-                                <span>Jun</span>
-                            </div>
-                            <div class="impact-nation">
-                                <i class="fas fa-globe"></i> Kenya
-                            </div>
-                        </div>
-                        <div class="impact-content">
-                            <h3>Sarah Johnson</h3>
-                            <div class="impact-meta">
-                                <span class="impact-course">Data Science</span>
-                                <span class="impact-title">Working Professional</span>
-                            </div>
-                            <p>Developed a community dashboard for local NGOs...</p>
-                            <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Impact Slide 2 -->
-                <div class="impact-slide">
-                    <div class="impact-card">
-                        <div class="impact-image">
-                            <img src="assets/images/impact/student2.jpg" alt="Michael Omondi">
-                            <div class="impact-date">
-                                <span>10</span>
-                                <span>Jun</span>
-                            </div>
-                            <div class="impact-nation">
-                                <i class="fas fa-globe"></i> Uganda
-                            </div>
-                        </div>
-                        <div class="impact-content">
-                            <h3>Michael Omondi</h3>
-                            <div class="impact-meta">
-                                <span class="impact-course">Digital Marketing</span>
-                                <span class="impact-title">Entrepreneur</span>
-                            </div>
-                            <p>Launched agency helping 50+ small businesses...</p>
-                            <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Impact Slide 3 -->
-                <div class="impact-slide">
-                    <div class="impact-card">
-                        <div class="impact-image">
-                            <img src="assets/images/impact/student3.jpg" alt="Amina Mohammed">
-                            <div class="impact-date">
-                                <span>05</span>
-                                <span>Jun</span>
-                            </div>
-                            <div class="impact-nation">
-                                <i class="fas fa-globe"></i> Tanzania
-                            </div>
-                        </div>
-                        <div class="impact-content">
-                            <h3>Amina Mohammed</h3>
-                            <div class="impact-meta">
-                                <span class="impact-course">Business</span>
-                                <span class="impact-title">Social Entrepreneur</span>
-                            </div>
-                            <p>Empowered 30 women farmers with market access...</p>
-                            <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Impact Slide 4 -->
-                <div class="impact-slide">
-                    <div class="impact-card">
-                        <div class="impact-image">
-                            <img src="assets/images/impact/student4.jpg" alt="David Kiprop">
-                            <div class="impact-date">
-                                <span>28</span>
-                                <span>May</span>
-                            </div>
-                            <div class="impact-nation">
-                                <i class="fas fa-globe"></i> Kenya
-                            </div>
-                        </div>
-                        <div class="impact-content">
-                            <h3>David Kiprop</h3>
-                            <div class="impact-meta">
-                                <span class="impact-course">Software</span>
-                                <span class="impact-title">Developer</span>
-                            </div>
-                            <p>Created app for rural clinic consultations...</p>
-                            <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Impact Slide 5 -->
-                <div class="impact-slide">
-                    <div class="impact-card">
-                        <div class="impact-image">
-                            <img src="assets/images/impact/student5.jpg" alt="Grace Akinyi">
-                            <div class="impact-date">
-                                <span>20</span>
-                                <span>May</span>
-                            </div>
-                            <div class="impact-nation">
-                                <i class="fas fa-globe"></i> Rwanda
-                            </div>
-                        </div>
-                        <div class="impact-content">
-                            <h3>Grace Akinyi</h3>
-                            <div class="impact-meta">
-                                <span class="impact-course">Finance</span>
-                                <span class="impact-title">Consultant</span>
-                            </div>
-                            <p>Trained 200 youth in financial literacy...</p>
-                            <a href="#" class="read-more">Read Story <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                </div>
+            <div class="impact-track" id="impactTrack">
+                <!-- Impact cards will be dynamically inserted here -->
             </div>
         </div>
 
@@ -1164,7 +1127,18 @@
             <button class="cta-secondary ripple" onclick="window.location.href='impact.html'">View All Impact Stories <i class="fas fa-arrow-right"></i></button>
         </div>
     </section>
-
+ <!-- Newsletter Section -->
+    <section class="newsletter-section">
+      <div class="newsletter-container">
+        <h2>Stay Updated with Verita Insights</h2>
+        <p>Subscribe to our newsletter for the latest articles, course updates, and career tips.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Enter your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="newsletter-note">We respect your privacy and will never share your information.</p>
+      </div>
+    </section>
     <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-container">
@@ -1186,328 +1160,640 @@
                         <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
                         <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
                         <li><a href="short_courses.html"><i class="fas fa-chevron-right"></i> Courses</a></li>
-                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
-                        <li><a href="contact.html#faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="benefits.html"><i class="fas fa-chevron-right"></i> Benefits</a></li>
+                        <li><a href="community.html"><i class="fas fa-chevron-right"></i> Community</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h3>Courses</h3>
+                    <h3>Support</h3>
                     <ul>
-                        <li><a href="short_courses.html"><i class="fas fa-chevron-right"></i> Short Courses</a></li>
-                        <li><a href="404Error.html"><i class="fas fa-chevron-right"></i> Verita Avenue</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Corporate Training</a></li>
-                        <li><a href="#"><i class="fas fa-chevron-right"></i> Upcoming Programs</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="privacy.html"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="terms.html"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
                     </ul>
                 </div>
                 <div class="footer-contact">
                     <h3>Contact Us</h3>
-                    <ul>
-                        <li><i class="fas fa-map-marker-alt" style="display:none;"></i></li>
-                        <li style="display:none;"><i class="fas fa-phone-alt"></i> +254 712 345 678</li>
-                        <li><i class="fas fa-envelope" style="color:var(--secondary-color);"></i> veritalearning@gmail.com </li>
-                        <li><i class="fas fa-envelope"></i> info@veritacampus.com </li>
-                    </ul>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, City, Country</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@veritacampus.com</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <div class="copyright">
-                    <p>&copy; 2025 Verita Campus. All rights reserved.</p>
-                </div>
-                <div class="footer-app-links" style="display:none;">
-                    <a href="#" class="app-store">
-                        <i class="fab fa-apple"></i>
-                        <span>Download on the<br><strong>App Store</strong></span>
-                    </a>
-                    <a href="#" class="google-play">
-                        <i class="fab fa-google-play"></i>
-                        <span>Get it on<br><strong>Google Play</strong></span>
-                    </a>
-                </div>
+                <p>&copy; 2025 Verita Campus. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
+    <!-- Blog Template (hidden by default) -->
+    <div id="blogTemplate" style="display:none;">
+        <div class="blog-template">
+            <img id="blogDetailImage" class="blog-header-image" src="" alt="Blog Header">
+            <div class="blog-meta">
+                <span id="blogDetailTopic" class="blog-topic-badge"></span>
+                <span id="blogDetailDate" class="blog-date"></span>
+            </div>
+            <h1 id="blogDetailTitle"></h1>
+            <div class="blog-author">
+                <img id="blogDetailAuthorAvatar" class="author-avatar" src="assets/images/Verita Logo Symbol.png" alt="Author">
+                <div class="author-info">
+                    <h4 id="blogDetailAuthor"></h4>
+                    <p id="blogDetailAuthorRole"></p>
+                </div>
+            </div>
+            <div id="blogDetailContent" class="blog-content"></div>
+            <div class="blog-tags" id="blogDetailTags"></div>
+            <div class="blog-actions">
+                <button class="action-btn" id="shareBlog"><i class="fas fa-share-alt"></i> Share</button>
+                <button class="action-btn" id="printBlog"><i class="fas fa-print"></i> Print</button>
+                <button class="action-btn" id="backToList"><i class="fas fa-arrow-left"></i> Back to Blog</button>
+            </div>
+        </div>
+    </div>
 
     <script>
-        // Blog-specific JavaScript
-        document.addEventListener('DOMContentLoaded', function() {
-            // Filter dropdown functionality
-            const filterBtns = document.querySelectorAll('.filter-btn');
+        // Initialize Supabase client (replace with your actual credentials)
+    const SUPABASE_URL = 'https://lsjhkubapevzvlkyzbeq.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzamhrdWJhcGV2enZsa3l6YmVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0MjQ0ODgsImV4cCI6MjA3MzAwMDQ4OH0.LuXckfG_Am03Et1udR4HafPRps4JkwZF28DTAC8iwIA';
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const content = this.nextElementSibling;
-                    content.classList.toggle('active');
+    // Blog data structure (this would come from Supabase)
+    let blogData = [];
+    let impactData = [];
 
-                    // Close other open dropdowns
-                    document.querySelectorAll('.filter-content').forEach(item => {
-                        if (item !== content && item.classList.contains('active')) {
-                            item.classList.remove('active');
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', async function() {
+        // Show loading state
+        document.getElementById('blogLoader').style.display = 'block';
+        
+        try {
+            // Fetch blogs from Supabase
+            blogData = await fetchBlogsFromSupabase();
+            
+            // If no blogs from Supabase, use fallback data
+            if (!blogData || blogData.length === 0) {
+                console.warn('No blogs found in Supabase, using fallback data');
+                blogData = getFallbackBlogData();
+            }
+            
+            // Initialize blog display
+            displayBlogs(blogData);
+            setupPagination(blogData);
+            
+            // Fetch impact data
+            impactData = await fetchImpactFromSupabase();
+            
+            // If no impact data from Supabase, use fallback data
+            if (!impactData || impactData.length === 0) {
+                console.warn('No impact data found in Supabase, using fallback data');
+                impactData = getFallbackImpactData();
+            }
+            
+            // Initialize impact cards
+            displayImpactCards(impactData);
+            
+        } catch (error) {
+            console.error('Error initializing page:', error);
+            // Use fallback data if Supabase fails
+            blogData = getFallbackBlogData();
+            impactData = getFallbackImpactData();
+            
+            displayBlogs(blogData);
+            setupPagination(blogData);
+            displayImpactCards(impactData);
+        } finally {
+            // Hide loader
+            document.getElementById('blogLoader').style.display = 'none';
+        }
+        
+        // Setup filter functionality
+        setupFilters();
+        
+        // Setup search functionality
+        setupSearch();
+        
+        // Setup navbar scroll effect
+        setupNavbar();
+    });
+
+    // Function to fetch blogs from Supabase
+    async function fetchBlogsFromSupabase() {
+        try {
+            const { data, error } = await supabase
+                .from('blogs')
+                .select('*')
+                .order('created_at', { ascending: false });
+            
+            if (error) {
+                console.error('Error fetching blogs:', error);
+                return null;
+            }
+            
+            return data;
+        } catch (error) {
+            console.error('Error:', error);
+            return null;
+        }
+    }
+
+    // Function to fetch impact data from Supabase
+    async function fetchImpactFromSupabase() {
+        try {
+            const { data, error } = await supabase
+                .from('impact_stories')
+                .select('*')
+                .order('created_at', { ascending: false })
+                .limit(5);
+            
+            if (error) {
+                console.error('Error fetching impact stories:', error);
+                return null;
+            }
+            
+            return data;
+        } catch (error) {
+            console.error('Error:', error);
+            return null;
+        }
+    }
+
+    // Fallback data if Supabase is unavailable
+    function getFallbackBlogData() {
+        return [
+            {
+                id: 1,
+                title: "The Future of CAD Design in Engineering",
+                excerpt: "How CAD technology is revolutionizing modern engineering practices and creating new career opportunities.",
+                content: `<p>Computer-Aided Design (CAD) has become an indispensable tool in modern engineering, architecture, and product design. The technology has evolved significantly from simple 2D drafting systems to sophisticated 3D modeling platforms that can simulate real-world conditions and behaviors.</p>`,
+                image: "assets/images/Blog/CAD.jpg",
+                date: "15/03/2025",
+                author: "Dr. Sarah Johnson",
+                authorRole: "Lead CAD Instructor",
+                authorAvatar: "assets/images/Blog/authors/author1.jpg",
+                topic: "CAD Designs",
+                course: "CAD Design",
+                tags: ["CAD", "Engineering", "Design", "Technology"]
+            },
+            // ... include other fallback blog entries
+        ];
+    }
+
+    function getFallbackImpactData() {
+        return [
+            {
+                name: "Jane Doe",
+                role: "Data Analyst",
+                story: "After completing the Data Science course, Jane landed a job at a leading tech company with a 40% salary increase.",
+                image: "assets/images/Impact/impact1.jpg"
+            },
+            // ... include other fallback impact entries
+        ];
+    }
+
+    // Function to display blog cards
+    function displayBlogs(blogs, page = 1, itemsPerPage = 6) {
+        const blogGrid = document.getElementById('blogGrid');
+        const noResults = document.getElementById('noResults');
+        
+        blogGrid.innerHTML = '';
+        
+        // Calculate pagination
+        const startIndex = (page - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const paginatedBlogs = blogs.slice(startIndex, endIndex);
+        
+        if (paginatedBlogs.length === 0) {
+            noResults.style.display = 'block';
+            return;
+        }
+        
+        noResults.style.display = 'none';
+        
+        paginatedBlogs.forEach(blog => {
+            const blogCard = document.createElement('div');
+            blogCard.className = 'blog-card';
+            blogCard.innerHTML = `
+                <div class="blog-image">
+                    <img src="${blog.image}" alt="${blog.title}" onerror="this.src='assets/images/placeholder.jpg'">
+                    <div class="blog-date">
+                        <span>${blog.date ? blog.date.split('/')[0] : '15'}</span>
+                        <span>${blog.date ? getMonthName(blog.date.split('/')[1]) : 'Mar'}</span>
+                    </div>
+                </div>
+                <div class="blog-content">
+                    <span class="blog-topic">${blog.topic || 'General'}</span>
+                    <h3>${blog.title}</h3>
+                    <p>${blog.excerpt}</p>
+                    <button class="cta-secondary ripple read-more" data-id="${blog.id}">Read More <i class="fas fa-arrow-right"></i></button>
+                </div>
+            `;
+            blogGrid.appendChild(blogCard);
+        });
+        
+        // Add event listeners to read more buttons
+        document.querySelectorAll('.read-more').forEach(button => {
+            button.addEventListener('click', function() {
+                const blogId = this.getAttribute('data-id');
+                showBlogDetail(blogId);
+            });
+        });
+    }
+
+        // Function to show blog detail
+        function showBlogDetail(blogId) {
+            const blog = blogData.find(b => b.id == blogId);
+            if (!blog) return;
+            
+            const blogContainer = document.getElementById('blogContainer');
+            blogContainer.innerHTML = document.getElementById('blogTemplate').innerHTML;
+            
+            // Populate blog details
+            document.getElementById('blogDetailImage').src = blog.image;
+            document.getElementById('blogDetailTopic').textContent = blog.topic;
+            document.getElementById('blogDetailDate').textContent = `Posted on ${formatDate(blog.date)}`;
+            document.getElementById('blogDetailTitle').textContent = blog.title;
+            document.getElementById('blogDetailAuthor').textContent = blog.author;
+            document.getElementById('blogDetailAuthorRole').textContent = blog.authorRole;
+            document.getElementById('blogDetailContent').innerHTML = blog.content;
+            
+            // Add tags
+            const tagsContainer = document.getElementById('blogDetailTags');
+            blog.tags.forEach(tag => {
+                const tagElement = document.createElement('span');
+                tagElement.className = 'blog-tag';
+                tagElement.textContent = tag;
+                tagsContainer.appendChild(tagElement);
+            });
+            
+            // Add event listeners
+            document.getElementById('backToList').addEventListener('click', function() {
+                location.reload();
+            });
+            
+            document.getElementById('shareBlog').addEventListener('click', function() {
+                if (navigator.share) {
+                    navigator.share({
+                        title: blog.title,
+                        text: blog.excerpt,
+                        url: window.location.href + '?blog=' + blog.id
+                    }).catch(console.error);
+                } else {
+                    alert('Share functionality not available in your browser');
+                }
+            });
+            
+            document.getElementById('printBlog').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Function to setup pagination
+        function setupPagination(blogs, itemsPerPage = 6) {
+            const pageNumbers = document.getElementById('pageNumbers');
+            const prevButton = document.getElementById('prevPage');
+            const nextButton = document.getElementById('nextPage');
+            
+            const pageCount = Math.ceil(blogs.length / itemsPerPage);
+            let currentPage = 1;
+            
+            // Function to update pagination
+            function updatePagination() {
+                pageNumbers.innerHTML = '';
+                
+                // Determine which page numbers to show
+                let startPage = Math.max(1, currentPage - 2);
+                let endPage = Math.min(pageCount, startPage + 4);
+                
+                if (endPage - startPage < 4) {
+                    startPage = Math.max(1, endPage - 4);
+                }
+                
+                // Create page number buttons
+                for (let i = startPage; i <= endPage; i++) {
+                    const pageButton = document.createElement('button');
+                    pageButton.className = 'page-btn' + (i === currentPage ? ' active' : '');
+                    pageButton.textContent = i;
+                    pageButton.addEventListener('click', function() {
+                        currentPage = i;
+                        displayBlogs(blogs, currentPage, itemsPerPage);
+                        updatePagination();
+                    });
+                    pageNumbers.appendChild(pageButton);
+                }
+                
+                // Update prev/next buttons
+                prevButton.disabled = currentPage === 1;
+                nextButton.disabled = currentPage === pageCount;
+            }
+            
+            // Add event listeners to prev/next buttons
+            prevButton.addEventListener('click', function() {
+                if (currentPage > 1) {
+                    currentPage--;
+                    displayBlogs(blogs, currentPage, itemsPerPage);
+                    updatePagination();
+                }
+            });
+            
+            nextButton.addEventListener('click', function() {
+                if (currentPage < pageCount) {
+                    currentPage++;
+                    displayBlogs(blogs, currentPage, itemsPerPage);
+                    updatePagination();
+                }
+            });
+            
+            // Initialize pagination
+            updatePagination();
+        }
+
+        // Function to display impact cards
+        function displayImpactCards(impacts) {
+            const impactTrack = document.getElementById('impactTrack');
+            
+            impacts.forEach(impact => {
+                const impactSlide = document.createElement('div');
+                impactSlide.className = 'impact-slide';
+                impactSlide.innerHTML = `
+                    <div class="impact-card">
+                        <div class="impact-image">
+                            <img src="${impact.image}" alt="${impact.name}">
+                        </div>
+                        <div class="impact-content">
+                            <h3>${impact.name}</h3>
+                            <p class="impact-role">${impact.role}</p>
+                            <p>${impact.story}</p>
+                        </div>
+                    </div>
+                `;
+                impactTrack.appendChild(impactSlide);
+            });
+        }
+
+        // Function to setup filters
+        function setupFilters() {
+            // Toggle filter dropdowns
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const filterId = this.getAttribute('data-filter');
+                    const filterContent = document.getElementById(`${filterId}Filter`);
+                    
+                    // Close all other filters
+                    document.querySelectorAll('.filter-content').forEach(content => {
+                        if (content !== filterContent) {
+                            content.classList.remove('active');
                         }
                     });
+                    
+                    // Toggle current filter
+                    filterContent.classList.toggle('active');
                 });
             });
-
-            // Navbar Scroll Effect
-            const navbar = document.querySelector('.navbar');
-            const heroSection = document.querySelector('.blog-header');
-            const heroHeight = heroSection.offsetHeight;
-
-            window.addEventListener('scroll', function() {
-                if (window.scrollY > heroHeight * 0.8) {
-                    navbar.classList.add('solid');
-                    navbar.classList.remove('transparent');
-                } else {
-                    navbar.classList.add('transparent');
-                    navbar.classList.remove('solid');
-                }
+            
+            // Filter selection
+            document.querySelectorAll('.filter-content a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const filterType = this.parentElement.id.replace('Filter', '');
+                    const filterValue = this.getAttribute('data-value');
+                    const filterButton = document.querySelector(`[data-filter="${filterType}"]`);
+                    
+                    // Update filter button text
+                    filterButton.innerHTML = `${this.textContent} <i class="fas fa-chevron-down"></i>`;
+                    
+                    // Close filter dropdown
+                    this.parentElement.classList.remove('active');
+                    
+                    // Apply filters
+                    applyFilters();
+                });
             });
-
-            // Close dropdowns when clicking outside
+            
+            // Close filters when clicking outside
             document.addEventListener('click', function(e) {
                 if (!e.target.closest('.filter-dropdown')) {
-                    document.querySelectorAll('.filter-content').forEach(item => {
-                        item.classList.remove('active');
+                    document.querySelectorAll('.filter-content').forEach(content => {
+                        content.classList.remove('active');
                     });
                 }
             });
+        }
 
-            // Search functionality
-            const searchInput = document.querySelector('.search-input');
-            const searchIcon = document.querySelector('.search-icon');
-
-            searchIcon.addEventListener('click', function() {
-                performSearch();
+        // Function to apply filters
+        function applyFilters() {
+            // Get current filter values
+            const topicFilter = document.querySelector('[data-filter="topic"]').textContent.trim();
+            const courseFilter = document.querySelector('[data-filter="course"]').textContent.trim();
+            const dateFilter = document.querySelector('[data-filter="date"]').textContent.trim();
+            const searchTerm = document.getElementById('blogSearch').value.toLowerCase();
+            
+            // Filter blogs
+            let filteredBlogs = blogData.filter(blog => {
+                // Topic filter
+                if (topicFilter !== 'All Topics' && blog.topic !== topicFilter) {
+                    return false;
+                }
+                
+                // Course filter
+                if (courseFilter !== 'All Courses' && blog.course !== courseFilter) {
+                    return false;
+                }
+                
+                // Date filter (simplified implementation)
+                if (dateFilter !== 'All Dates') {
+                    // This would need more complex date handling in a real application
+                    // For now, we'll just return true for all blogs
+                    return true;
+                }
+                
+                // Search filter
+                if (searchTerm && !(
+                    blog.title.toLowerCase().includes(searchTerm) ||
+                    blog.excerpt.toLowerCase().includes(searchTerm) ||
+                    blog.content.toLowerCase().includes(searchTerm) ||
+                    blog.topic.toLowerCase().includes(searchTerm) ||
+                    blog.author.toLowerCase().includes(searchTerm)
+                )) {
+                    return false;
+                }
+                
+                return true;
             });
+            
+            // Display filtered blogs
+            displayBlogs(filteredBlogs);
+            setupPagination(filteredBlogs);
+        }
 
-            searchInput.addEventListener('keyup', function(e) {
+        // Function to setup search
+        function setupSearch() {
+            const searchInput = document.getElementById('blogSearch');
+            const searchTrigger = document.getElementById('searchTrigger');
+            
+            // Search on input change with debounce
+            let searchTimeout;
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    applyFilters();
+                }, 300);
+            });
+            
+            // Search on button click
+            searchTrigger.addEventListener('click', function() {
+                applyFilters();
+            });
+            
+            // Search on enter key
+            searchInput.addEventListener('keypress', function(e) {
                 if (e.key === 'Enter') {
-                    performSearch();
+                    applyFilters();
+                }
+            });
+        }
+
+        // Function to setup navbar scroll effect
+        function setupNavbar() {
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.remove('transparent');
+                    navbar.classList.add('solid');
                 } else {
-                    // Live search suggestions could be implemented here
-                }
-            });
-
-            function performSearch() {
-                const searchTerm = searchInput.value.trim();
-                if (searchTerm) {
-                    // Implement actual search functionality
-                    alert('Searching for: ' + searchTerm);
-                }
-            }
-
-            // Pagination functionality
-            const pageBtns = document.querySelectorAll('.page-btn:not(.page-prev):not(.page-next)');
-
-            pageBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    document.querySelector('.page-btn.active').classList.remove('active');
-                    this.classList.add('active');
-                    // Implement page change functionality
-                });
-            });
-
-            // Impact slider navigation
-            const impactTrack = document.querySelector('.impact-track');
-            let isDown = false;
-            let startX;
-            let scrollLeft;
-
-            impactTrack.addEventListener('mousedown', (e) => {
-                isDown = true;
-                startX = e.pageX - impactTrack.offsetLeft;
-                scrollLeft = impactTrack.scrollLeft;
-            });
-
-            impactTrack.addEventListener('mouseleave', () => {
-                isDown = false;
-            });
-
-            impactTrack.addEventListener('mouseup', () => {
-                isDown = false;
-            });
-
-            impactTrack.addEventListener('mousemove', (e) => {
-                if (!isDown) return;
-                e.preventDefault();
-                const x = e.pageX - impactTrack.offsetLeft;
-                const walk = (x - startX) * 2;
-                impactTrack.scrollLeft = scrollLeft - walk;
-            });
-        });
-
-        // Enable search and filter inputs on blog.html
-        // Clean, direct, functional
-
-        document.addEventListener('DOMContentLoaded', function() {
-            // Enable blog search input filtering
-            const blogSearchInput = document.querySelector('.blog-filters .search-input');
-            const blogCards = document.querySelectorAll('.blog-card');
-
-            blogSearchInput.addEventListener('input', function() {
-                const term = this.value.trim().toLowerCase();
-                blogCards.forEach(card => {
-                    const title = card.querySelector('h3').innerText.toLowerCase();
-                    const topic = card.querySelector('.blog-topic').innerText.toLowerCase();
-                    const description = card.querySelector('p').innerText.toLowerCase();
-                    if (title.includes(term) || topic.includes(term) || description.includes(term)) {
-                        card.style.display = '';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-
-            document.addEventListener('DOMContentLoaded', function() {
-                const blogCards = document.querySelectorAll('.blog-card');
-                const filterDropdowns = document.querySelectorAll('.filter-dropdown');
-
-                filterDropdowns.forEach(dropdown => {
-                    const btn = dropdown.querySelector('.filter-btn');
-                    const content = dropdown.querySelector('.filter-content');
-                    const links = content.querySelectorAll('a');
-
-                    btn.addEventListener('click', function(e) {
-                        e.stopPropagation();
-                        content.classList.toggle('active');
-                    });
-
-                    links.forEach(link => {
-                        link.addEventListener('click', function(e) {
-                            e.preventDefault();
-                            const filter = this.innerText.trim().toLowerCase();
-                            btn.innerHTML = this.innerText + ' <i class="fas fa-chevron-down"></i>';
-                            content.classList.remove('active');
-
-                            blogCards.forEach(card => {
-                                const topic = card.dataset.topic.toLowerCase();
-                                const course = card.dataset.course.toLowerCase();
-                                const date = card.dataset.date.toLowerCase();
-
-                                const filterType = btn.innerText.toLowerCase();
-
-                                if (filter === 'all topics' || filter === 'all courses' || filter === 'all dates') {
-                                    card.style.display = '';
-                                } else if (filterType.includes('topic') && topic.includes(filter)) {
-                                    card.style.display = '';
-                                } else if (filterType.includes('course') && course.includes(filter)) {
-                                    card.style.display = '';
-                                } else if (filterType.includes('date') && date.includes(filter)) {
-                                    card.style.display = '';
-                                } else {
-                                    card.style.display = 'none';
-                                }
-                            });
-                        });
-                    });
-                });
-
-                document.addEventListener('click', function() {
-                    document.querySelectorAll('.filter-content.active').forEach(activeContent => {
-                        activeContent.classList.remove('active');
-                    });
-                });
-            });
-
-        });
-    </script>
-    <script>
-        // Pagination functionality
-        function setupPagination(cardSelector, itemsPerPage = 9) {
-            const cards = document.querySelectorAll(cardSelector);
-            const totalItems = cards.length;
-            const totalPages = Math.ceil(totalItems / itemsPerPage);
-            const paginationContainer = document.querySelector('.pagination');
-
-            // Hide all cards initially
-            cards.forEach(card => card.style.display = 'none');
-
-            // If only one page, hide pagination except active page 1
-            if (totalPages <= 1) {
-                const pageBtns = document.querySelectorAll('.page-btn:not(.page-prev):not(.page-next)');
-                pageBtns.forEach((btn, index) => {
-                    if (index > 0) btn.style.display = 'none';
-                });
-                showPage(1, cardSelector, itemsPerPage);
-                return;
-            }
-
-            // Show first page by default
-            showPage(1, cardSelector, itemsPerPage);
-
-            // Handle page button clicks
-            document.querySelectorAll('.page-btn:not(.page-prev):not(.page-next)').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const pageNum = parseInt(this.textContent);
-                    document.querySelector('.page-btn.active').classList.remove('active');
-                    this.classList.add('active');
-                    showPage(pageNum, cardSelector, itemsPerPage);
-                });
-            });
-
-            // Previous button
-            document.querySelector('.page-prev').addEventListener('click', function() {
-                const activeBtn = document.querySelector('.page-btn.active');
-                const prevBtn = activeBtn.previousElementSibling;
-
-                if (prevBtn && prevBtn.classList.contains('page-btn') && !prevBtn.classList.contains('page-prev')) {
-                    activeBtn.classList.remove('active');
-                    prevBtn.classList.add('active');
-                    showPage(parseInt(prevBtn.textContent), cardSelector, itemsPerPage);
-                }
-            });
-
-            // Next button
-            document.querySelector('.page-next').addEventListener('click', function() {
-                const activeBtn = document.querySelector('.page-btn.active');
-                const nextBtn = activeBtn.nextElementSibling;
-
-                if (nextBtn && nextBtn.classList.contains('page-btn') && !nextBtn.classList.contains('page-next')) {
-                    activeBtn.classList.remove('active');
-                    nextBtn.classList.add('active');
-                    showPage(parseInt(nextBtn.textContent), cardSelector, itemsPerPage);
+                    navbar.classList.remove('solid');
+                    navbar.classList.add('transparent');
                 }
             });
         }
 
-        function showPage(pageNum, cardSelector, itemsPerPage) {
-            const cards = document.querySelectorAll(cardSelector);
-            const startIndex = (pageNum - 1) * itemsPerPage;
-            const endIndex = startIndex + itemsPerPage;
-
-            // Hide all cards
-            cards.forEach(card => card.style.display = 'none');
-
-            // Show cards for current page
-            for (let i = startIndex; i < endIndex && i < cards.length; i++) {
-                cards[i].style.display = '';
-            }
-
-            // Scroll to top of grid
-            document.querySelector(cardSelector).parentElement.scrollIntoView({
-                behavior: 'smooth'
-            });
+        // Utility function to get month name
+        function getMonthName(monthNumber) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return months[parseInt(monthNumber) - 1] || '';
         }
 
-        // Initialize pagination when DOM is loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            // For impact.html
-            if (document.querySelector('.impact-grid')) {
-                setupPagination('.impact-card');
-            }
+        // Utility function to format date
+        function formatDate(dateString) {
+            const [day, month, year] = dateString.split('/');
+            return `${day} ${getMonthName(month)} ${year}`;
+        }
 
-            // For blog.html
-            if (document.querySelector('.blog-grid')) {
-                setupPagination('.blog-card', 9);
-            }
+        // Supabase integration functions (commented out as we don't have actual credentials)
+        
+        // Initialize Supabase client
+        // Function to fetch blogs from Supabase
+        // Function to fetch blogs from Supabase
+async function fetchBlogsFromSupabase(filters = {}) {
+    try {
+        let query = supabase
+            .from('blog_posts')  // Changed from 'blogs' to 'blog_posts'
+            .select(`
+                *,
+                author:users(first_name, last_name, avatar_url, role),
+                tags:blog_post_tags(tag:tags(name))
+            `)
+            .eq('status', 'published')
+            .order('published_at', { ascending: false });
 
-            // For testimony.html
-            if (document.querySelector('.testimony-grid')) {
-                setupPagination('.testimony-card', 9);
-            }
-        });
+        // Apply filters
+        if (filters.topic && filters.topic !== 'all') {
+            query = query.eq('topic', filters.topic);
+        }
+
+        if (filters.course && filters.course !== 'all') {
+            query = query.eq('course', filters.course);
+        }
+
+        if (filters.search) {
+            query = query.or(`title.ilike.%${filters.search}%,excerpt.ilike.%${filters.search}%,content.ilike.%${filters.search}%`);
+        }
+
+        const { data, error } = await query;
+
+        if (error) {
+            console.error('Error fetching blogs:', error);
+            return [];
+        }
+
+        // Format the data
+        return data.map(blog => ({
+            id: blog.id,
+            title: blog.title,
+            excerpt: blog.excerpt,
+            content: blog.content,
+            image: blog.card_image_url,
+            headerImage: blog.header_image_url,
+            date: formatDateForDisplay(blog.published_at),
+            rawDate: blog.published_at,
+            author: `${blog.author.first_name} ${blog.author.last_name}`,
+            authorRole: blog.author.role,
+            authorAvatar: blog.author.avatar_url,
+            topic: blog.topic,
+            course: blog.course,
+            readTime: blog.read_time,
+            viewCount: blog.view_count,
+            likesCount: blog.likes_count,
+            sharesCount: blog.shares_count,
+            tags: blog.tags.map(t => t.tag.name)
+        }));
+    } catch (error) {
+        console.error('Error:', error);
+        return [];
+    }
+}
+
+// Function to fetch a single blog from Supabase
+async function fetchBlogFromSupabase(blogId) {
+    try {
+        const { data, error } = await supabase
+            .from('blog_posts')  // Changed from 'blogs' to 'blog_posts'
+            .select(`
+                *,
+                author:users(first_name, last_name, avatar_url, role, bio),
+                tags:blog_post_tags(tag:tags(name))
+            `)
+            .eq('id', blogId)
+            .single();
+
+        if (error) {
+            console.error('Error fetching blog:', error);
+            return null;
+        }
+
+        // Format the data
+        return {
+            id: data.id,
+            title: data.title,
+            excerpt: data.excerpt,
+            content: data.content,
+            image: data.card_image_url,
+            headerImage: data.header_image_url,
+            date: formatDateForDisplay(data.published_at),
+            rawDate: data.published_at,
+            author: `${data.author.first_name} ${data.author.last_name}`,
+            authorRole: data.author.role,
+            authorBio: data.author.bio,
+            authorAvatar: data.author.avatar_url,
+            topic: data.topic,
+            course: data.course,
+            readTime: data.read_time,
+            viewCount: data.view_count,
+            likesCount: data.likes_count,
+            sharesCount: data.shares_count,
+            tags: data.tags.map(t => t.tag.name)
+        };
+    } catch (error) {
+        console.error('Error:', error);
+        return null;
+    }
+}
+        
     </script>
-    <script src="assets/js/main.js"></script>
 </body>
 
 </html>
